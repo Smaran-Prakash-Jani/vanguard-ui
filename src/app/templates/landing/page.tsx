@@ -16,7 +16,7 @@ import { TemplateBadge } from '../_nightjar/template-badge';
 import { LivePanel } from './live-panel';
 
 export const metadata: Metadata = {
-  title: 'Nightjar: uptime monitoring for small teams',
+  title: { absolute: 'Nightjar: uptime monitoring for small teams' },
   description: 'A landing page template from Vanguard OS, for a fictional uptime monitoring product.',
 };
 

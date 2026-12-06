@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Onboarding } from './onboarding';
 
 export const metadata: Metadata = {
-  title: 'Set up your workspace · Nightjar',
+  title: { absolute: 'Set up your workspace · Nightjar' },
   description: 'A three-step onboarding template from Vanguard OS.',
 };
 
