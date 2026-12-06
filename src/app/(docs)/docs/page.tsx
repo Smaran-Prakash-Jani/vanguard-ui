@@ -7,7 +7,7 @@ import { Composition } from '@/components/docs/demos';
 
 export const metadata: Metadata = {
   title: 'Introduction',
-  description: 'What Vanguard OS is, the rules behind it, and what’s in the kit.',
+  description: 'What Vanguard UI is, the rules behind it, and what’s in the kit.',
 };
 
 const RULES = [
@@ -36,7 +36,7 @@ export default function Introduction() {
       <header className="flex flex-col gap-4">
         <h1 className="text-title-1 font-semibold text-balance text-ink">A matte-black, frosted-glass design system</h1>
         <p className="max-w-2xl text-lead text-ink-2">
-          Vanguard OS is a set of React components, page blocks and templates for startup landing pages and minimal SaaS products.
+          Vanguard UI is a set of React components, page blocks and templates for startup landing pages and minimal SaaS products.
           You install the source into your app, one component at a time, and change whatever you like.
         </p>
         <div className="flex flex-wrap gap-3 pt-2 text-small">
@@ -64,7 +64,7 @@ export default function Introduction() {
         <div className="flex max-w-2xl flex-col gap-4 text-body text-ink-2">
           <p>
             Frosted glass only works when there is something behind it to frost. Put a blur over flat black and it disappears. So
-            Vanguard OS treats each page like a photo studio: a black canvas, a few dim softboxes behind the content, and smoked
+            Vanguard UI treats each page like a photo studio: a black canvas, a few dim softboxes behind the content, and smoked
             glass in front of them.
           </p>
           <p>

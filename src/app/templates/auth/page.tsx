@@ -3,7 +3,7 @@ import { SignInForm } from './sign-in-form';
 
 export const metadata: Metadata = {
   title: { absolute: 'Sign in · Nightjar' },
-  description: 'A sign-in template from Vanguard OS.',
+  description: 'A sign-in template from Vanguard UI.',
 };
 
 export default function SignInPage() {

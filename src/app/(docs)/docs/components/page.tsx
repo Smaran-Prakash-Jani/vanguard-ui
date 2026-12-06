@@ -4,7 +4,7 @@ import { COMPONENTS, GROUPS } from '@/content/components';
 
 export const metadata: Metadata = {
   title: 'Components',
-  description: 'Every component, chart and block in Vanguard OS, each installable with one command.',
+  description: 'Every component, chart and block in Vanguard UI, each installable with one command.',
 };
 
 const GROUP_NOTES: Record<string, string> = {

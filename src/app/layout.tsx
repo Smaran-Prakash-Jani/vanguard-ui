@@ -20,7 +20,7 @@ const mono = Martian_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://vanguard-os-ui.vercel.app'),
-  title: { default: 'Vanguard OS', template: '%s · Vanguard OS' },
+  title: { default: 'Vanguard UI', template: '%s · Vanguard UI' },
   description:
     'A matte-black, frosted-glass design system for startup landing pages and minimal SaaS. Accessible React components you install with one command.',
 };

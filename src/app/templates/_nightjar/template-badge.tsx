@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CodeIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const REPO = 'https://github.com/Smaran-Prakash-Jani/vanguard-os/tree/main/src/app/templates';
+const REPO = 'https://github.com/Smaran-Prakash-Jani/vanguard-ui/tree/main/src/app/templates';
 
 /** Says what this page is, and links to its source. Fixed bottom-left unless `inline`. */
 export function TemplateBadge({
@@ -29,7 +29,7 @@ export function TemplateBadge({
         href="/templates"
         className={cn('rounded-full px-3 py-1.5 text-ink-2 hover:bg-white/6 hover:text-ink', !inline && 'hidden sm:block')}
       >
-        A Vanguard OS template
+        A Vanguard UI template
       </Link>
       <a href={`${REPO}/${template}`} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ink hover:bg-white/6">
         <CodeIcon aria-hidden className="size-3.5" />

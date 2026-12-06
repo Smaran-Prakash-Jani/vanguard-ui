@@ -17,7 +17,7 @@ import { LivePanel } from './live-panel';
 
 export const metadata: Metadata = {
   title: { absolute: 'Nightjar: uptime monitoring for small teams' },
-  description: 'A landing page template from Vanguard OS, for a fictional uptime monitoring product.',
+  description: 'A landing page template from Vanguard UI, for a fictional uptime monitoring product.',
 };
 
 const ESCALATION = [
@@ -287,7 +287,7 @@ export default function LandingTemplate() {
             ],
           },
           {
-            title: 'Vanguard OS',
+            title: 'Vanguard UI',
             links: [
               { label: 'Docs', href: '/docs' },
               { label: 'Components', href: '/docs/components' },
@@ -295,7 +295,7 @@ export default function LandingTemplate() {
             ],
           },
         ]}
-        note="Nightjar is a fictional product. This page is a template from Vanguard OS; the people quoted are made up."
+        note="Nightjar is a fictional product. This page is a template from Vanguard UI; the people quoted are made up."
       />
       <TemplateBadge template="landing" />
     </div>

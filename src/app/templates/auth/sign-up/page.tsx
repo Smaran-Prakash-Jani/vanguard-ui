@@ -3,7 +3,7 @@ import { SignUpForm } from './sign-up-form';
 
 export const metadata: Metadata = {
   title: { absolute: 'Create an account · Nightjar' },
-  description: 'A sign-up template from Vanguard OS.',
+  description: 'A sign-up template from Vanguard UI.',
 };
 
 export default function SignUpPage() {

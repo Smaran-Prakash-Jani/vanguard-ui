@@ -1,4 +1,4 @@
-# Vanguard OS
+# Vanguard UI
 
 A matte-black, frosted-glass design system for startup landing pages and minimal SaaS apps:
 52 accessible React components, charts and page blocks, a docs site, and three templates built only
@@ -7,9 +7,11 @@ you own the code.
 
 **Live:** https://vanguard-os-ui.vercel.app
 
+Formerly named Vanguard OS. That name now belongs to [Vanguard OS](https://github.com/Smaran-Prakash-Jani/vanguard-os), a Linux distribution.
+
 ## Install
 
-Vanguard OS is a [shadcn registry](https://ui.shadcn.com/docs/registry). Start from a Next.js app with
+Vanguard UI is a [shadcn registry](https://ui.shadcn.com/docs/registry). Start from a Next.js app with
 Tailwind CSS v4:
 
 ```bash

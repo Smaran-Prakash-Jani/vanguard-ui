@@ -38,7 +38,7 @@ export default function FooterDemo() {
           ],
         },
       ]}
-      note="Nightjar is a fictional product, made to show the Vanguard OS kit."
+      note="Nightjar is a fictional product, made to show the Vanguard UI kit."
     />
   );
 }

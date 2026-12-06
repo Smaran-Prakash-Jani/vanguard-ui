@@ -5,13 +5,13 @@ import { snippet } from '@/content/code';
 
 export const metadata: Metadata = {
   title: 'Installation',
-  description: 'Add the Vanguard OS theme and components to a Next.js app with the shadcn CLI.',
+  description: 'Add the Vanguard UI theme and components to a Next.js app with the shadcn CLI.',
 };
 
 const STEPS = [
   {
     title: 'Start with a Tailwind CSS v4 app',
-    body: 'Vanguard OS needs React 19 and Tailwind CSS v4. If you already have a Next.js app with shadcn set up, skip this step.',
+    body: 'Vanguard UI needs React 19 and Tailwind CSS v4. If you already have a Next.js app with shadcn set up, skip this step.',
     snippet: 'init',
   },
   {

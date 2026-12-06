@@ -6,10 +6,10 @@ import { TEMPLATES } from '@/components/docs/nav';
 
 export const metadata: Metadata = {
   title: 'Templates',
-  description: 'A landing page, a sign-in and onboarding flow, and a SaaS app, built only from Vanguard OS.',
+  description: 'A landing page, a sign-in and onboarding flow, and a SaaS app, built only from Vanguard UI.',
 };
 
-const REPO = 'https://github.com/Smaran-Prakash-Jani/vanguard-os/tree/main/src/app/templates';
+const REPO = 'https://github.com/Smaran-Prakash-Jani/vanguard-ui/tree/main/src/app/templates';
 const DETAILS: Record<string, { shot: string; source: string; pages: string[] }> = {
   '/templates/landing': {
     shot: 'landing',

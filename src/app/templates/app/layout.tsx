@@ -3,7 +3,7 @@ import { AppFrame } from './app-frame';
 
 export const metadata: Metadata = {
   title: { template: '%s · Nightjar', default: 'Nightjar' },
-  description: 'A SaaS app template from Vanguard OS, for a fictional uptime monitoring product.',
+  description: 'A SaaS app template from Vanguard UI, for a fictional uptime monitoring product.',
 };
 
 export default function AppLayout({ children }: LayoutProps<'/templates/app'>) {

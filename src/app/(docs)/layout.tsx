@@ -5,7 +5,7 @@ import { MobileNav } from '@/components/docs/mobile-nav';
 import { NAV } from '@/components/docs/nav';
 import { Sidebar } from '@/components/docs/sidebar';
 
-const GITHUB = 'https://github.com/Smaran-Prakash-Jani/vanguard-os';
+const GITHUB = 'https://github.com/Smaran-Prakash-Jani/vanguard-ui';
 
 export default function DocsLayout({ children }: LayoutProps<'/'>) {
   return (
@@ -21,7 +21,7 @@ export default function DocsLayout({ children }: LayoutProps<'/'>) {
           <MobileNav nav={NAV} />
           <Link href="/" className="flex items-center gap-2.5 rounded-control font-semibold text-ink">
             <Logo className="size-6" />
-            <span className="sr-only sm:not-sr-only">Vanguard OS</span>
+            <span className="sr-only sm:not-sr-only">Vanguard UI</span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 text-small md:flex">
             <Link href="/docs" className="rounded-control px-3 py-1.5 text-ink-2 hover:bg-white/5 hover:text-ink">

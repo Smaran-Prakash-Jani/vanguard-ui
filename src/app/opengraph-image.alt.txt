@@ -1,1 +1,1 @@
-Vanguard OS: a frosted-glass design system. The home page, with a product panel built from the kit.
+Vanguard UI: a frosted-glass design system. The home page, with a product panel built from the kit.

@@ -15,7 +15,7 @@ import { LightSwitch, LitPage } from '@/components/home/lighting';
 import { COMPONENTS } from '@/content/components';
 import { REGISTRY_BASE } from '@/content/code';
 
-const GITHUB = 'https://github.com/Smaran-Prakash-Jani/vanguard-os';
+const GITHUB = 'https://github.com/Smaran-Prakash-Jani/vanguard-ui';
 const SHOTS: Record<string, string> = { '/templates/landing': 'landing', '/templates/auth': 'auth', '/templates/app': 'app' };
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
       <Navbar>
         <Link href="/" className="flex items-center gap-2.5 rounded-control font-semibold text-ink focus-ring">
           <Logo className="size-6" />
-          Vanguard OS
+          Vanguard UI
         </Link>
         <NavbarLinks>
           <NavbarLink href="/docs">Docs</NavbarLink>
@@ -42,7 +42,7 @@ export default function Home() {
       <main>
         <Hero
           title="Frosted glass, lit like a studio."
-          description={`Vanguard OS is a matte-black design system for startup landing pages and minimal SaaS apps: ${COMPONENTS.length} accessible React components, charts and blocks, and three templates. Copy any piece into your app with one command.`}
+          description={`Vanguard UI is a matte-black design system for startup landing pages and minimal SaaS apps: ${COMPONENTS.length} accessible React components, charts and blocks, and three templates. Copy any piece into your app with one command.`}
           actions={
             <>
               <Button variant="primary" size="lg" render={<Link href="/docs" />} nativeButton={false}>
@@ -151,7 +151,7 @@ export default function Home() {
           actions={
             <>
               <Button variant="primary" size="lg" render={<Link href="/docs/installation" />} nativeButton={false}>
-                Install Vanguard OS
+                Install Vanguard UI
               </Button>
               <Button variant="ghost" size="lg" render={<a href={GITHUB} />} nativeButton={false}>
                 View on GitHub
@@ -165,7 +165,7 @@ export default function Home() {
         brand={
           <span className="flex items-center gap-2.5 font-semibold text-ink">
             <Logo className="size-6" />
-            Vanguard OS
+            Vanguard UI
           </span>
         }
         blurb="A matte-black, frosted-glass design system for React and Tailwind CSS."
