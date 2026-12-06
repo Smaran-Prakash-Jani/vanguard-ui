@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "title": "Field",
+  "description": "Groups a label, a control, a description and an error message, and connects them for screen readers.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/field.tsx",
+      "content": "import { Field as BaseField } from '@base-ui/react/field';\nimport { cnState } from '@/lib/utils';\n\n/** Groups a label, a control, a description and an error, and wires up their ids. */\nexport function Field({ className, ...props }: BaseField.Root.Props) {\n  return <BaseField.Root data-slot=\"field\" className={cnState('flex flex-col gap-1.5', className)} {...props} />;\n}\n\nexport function FieldLabel({ className, ...props }: BaseField.Label.Props) {\n  return (\n    <BaseField.Label\n      data-slot=\"field-label\"\n      className={cnState('text-small font-medium text-ink data-disabled:opacity-50', className)}\n      {...props}\n    />\n  );\n}\n\nexport function FieldDescription({ className, ...props }: BaseField.Description.Props) {\n  return (\n    <BaseField.Description data-slot=\"field-description\" className={cnState('text-caption text-ink-2', className)} {...props} />\n  );\n}\n\nexport function FieldError({ className, ...props }: BaseField.Error.Props) {\n  return <BaseField.Error data-slot=\"field-error\" className={cnState('text-caption text-bad', className)} {...props} />;\n}\n\nexport const FieldControl = BaseField.Control;\nexport const FieldValidity = BaseField.Validity;\n",
+      "type": "registry:ui",
+      "target": "@ui/field.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

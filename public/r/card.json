@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "A glass panel with a header, content and footer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/glass.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/card.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { cn } from '@/lib/utils';\nimport { glassVariants, type GlassProps } from '@/components/ui/glass';\n\n/** A glass panel with a header, body and footer. Sits directly on a Backdrop. */\nexport function Card({ depth = 1, shape = 'panel', className, ...props }: GlassProps) {\n  return (\n    <div\n      data-slot=\"card\"\n      className={cn(glassVariants({ depth, shape }), 'flex flex-col gap-5 p-6 text-ink', className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardHeader({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-header\" className={cn('flex flex-col gap-1.5', className)} {...props} />;\n}\n\n/** An h3 by default. Pick the level that fits the page with `as`, e.g. `as=\"h2\"`. */\nexport function CardTitle({\n  as: Tag = 'h3',\n  className,\n  ...props\n}: ComponentProps<'h3'> & { as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' }) {\n  return <Tag data-slot=\"card-title\" className={cn('text-title-3 font-semibold text-ink', className)} {...props} />;\n}\n\nexport function CardDescription({ className, ...props }: ComponentProps<'p'>) {\n  return <p data-slot=\"card-description\" className={cn('text-small text-ink-2', className)} {...props} />;\n}\n\nexport function CardContent({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-content\" className={cn('flex flex-col gap-4', className)} {...props} />;\n}\n\nexport function CardFooter({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"card-footer\" className={cn('flex items-center gap-3', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/card.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Move through pages of results. pageRange() picks which numbers to show.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/button.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/pagination.tsx",
+      "content": "'use client';\n\nimport type { ComponentProps } from 'react';\nimport { useRender } from '@base-ui/react/use-render';\nimport { mergeProps } from '@base-ui/react/merge-props';\nimport { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';\nimport { cn } from '@/lib/utils';\nimport { buttonVariants } from '@/components/ui/button';\n\n/** Page numbers to show: always the first, last, current and its neighbours; \"gap\" stands for hidden pages. */\nexport function pageRange(page: number, total: number): (number | 'gap')[] {\n  const pages = new Set([1, total, page - 1, page, page + 1].filter((p) => p >= 1 && p <= total));\n  const sorted = [...pages].sort((a, b) => a - b);\n  const out: (number | 'gap')[] = [];\n  sorted.forEach((p, i) => {\n    if (i > 0 && p - sorted[i - 1]! > 1) out.push('gap');\n    out.push(p);\n  });\n  return out;\n}\n\nexport function Pagination({ className, ...props }: ComponentProps<'nav'>) {\n  return <nav aria-label=\"Pagination\" data-slot=\"pagination\" className={cn('flex', className)} {...props} />;\n}\n\nexport function PaginationList({ className, ...props }: ComponentProps<'ul'>) {\n  return <ul className={cn('flex items-center gap-1', className)} {...props} />;\n}\n\nexport interface PaginationLinkProps extends useRender.ComponentProps<'a'> {\n  active?: boolean;\n}\n\n/** A page link. Renders an <a>; pass `render={<button type=\"button\" />}` for client-side paging. */\nexport function PaginationLink({ render, active, className, ...props }: PaginationLinkProps) {\n  return useRender({\n    defaultTagName: 'a',\n    render,\n    props: mergeProps<'a'>(\n      {\n        'aria-current': active ? 'page' : undefined,\n        className: cn(\n          buttonVariants({ variant: active ? 'secondary' : 'ghost', size: 'icon-sm' }),\n          'readout cursor-pointer',\n          active && 'text-ink',\n          className,\n        ),\n      },\n      props,\n    ),\n  });\n}\n\nexport function PaginationPrevious({ className, ...props }: PaginationLinkProps) {\n  return (\n    <PaginationLink className={cn('w-auto gap-1 px-2.5', className)} {...props}>\n      <ChevronLeftIcon aria-hidden />\n      <span className=\"hidden sm:inline\">Previous</span>\n      <span className=\"sr-only sm:hidden\">Previous page</span>\n    </PaginationLink>\n  );\n}\n\nexport function PaginationNext({ className, ...props }: PaginationLinkProps) {\n  return (\n    <PaginationLink className={cn('w-auto gap-1 px-2.5', className)} {...props}>\n      <span className=\"hidden sm:inline\">Next</span>\n      <span className=\"sr-only sm:hidden\">Next page</span>\n      <ChevronRightIcon aria-hidden />\n    </PaginationLink>\n  );\n}\n\nexport function PaginationGap() {\n  return (\n    <span aria-hidden className=\"flex size-8 items-end justify-center pb-2 text-ink-3\">\n      …\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/pagination.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

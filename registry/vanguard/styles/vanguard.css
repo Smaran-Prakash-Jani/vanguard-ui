@@ -1,0 +1,278 @@
+/*
+ * Vanguard OS theme. Tokens, glass surfaces and grain for Tailwind CSS v4.
+ * Import it after `@import "tailwindcss";`.
+ *
+ * The idea: a true-black canvas made matte by grain, frosted glass that only exists where
+ * there is light behind it (see <Backdrop>), and one accent, "gel", the colour of the rim light.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Canvas and solid surfaces. Solid fills are for anything that sits inside glass. */
+  --vg-black: #000000;
+  --vg-surface-1: #0f0f10; /* wells: inputs, code, tracks */
+  --vg-surface-2: #18181a; /* raised solid controls */
+  --vg-surface-3: #222225; /* hover */
+  --vg-surface-4: #2d2d31; /* pressed, selected */
+
+  --vg-line: rgb(255 255 255 / 0.08);
+  --vg-line-strong: rgb(255 255 255 / 0.15);
+  /* The edge of a small control (checkbox, radio, switch): at least 3:1 against the brightest glass. */
+  --vg-line-control: rgb(255 255 255 / 0.42);
+
+  /* Inks. On glass use ink and ink-2 only; ink-3 is for solid surfaces and the canvas. */
+  --vg-ink: #ededef;
+  --vg-ink-2: #b1b1b8;
+  --vg-ink-3: #8d8d95;
+
+  /* The accent, named after a lighting gel. Used for focus, selection and "on" states only. */
+  --vg-gel: #a3bdff;
+  --vg-gel-ink: #060b18;
+  --vg-gel-soft: rgb(163 189 255 / 0.14);
+
+  /* Status. Reserved for state, always paired with an icon or a word. */
+  --vg-good: #63d39b;
+  --vg-warn: #eeb54e;
+  --vg-bad: #f2766d;
+
+  /* Charts: a validated three-series set (colour-blind safe on dark glass). Max three series. */
+  --vg-chart-1: #5f8df0;
+  --vg-chart-2: #e2702a;
+  --vg-chart-3: #0ea888;
+
+  /* Glass, three depths. Smoked and frosted: it softens and dims what is behind it.
+     Deeper glass blurs more, dims more and catches more light on its top edge. */
+  --vg-glass-1-fill: rgb(255 255 255 / 0.04);
+  --vg-glass-1-blur: 18px;
+  --vg-glass-1-dim: 0.64;
+  --vg-glass-1-edge: rgb(255 255 255 / 0.13);
+  --vg-glass-1-solid: #141416;
+
+  --vg-glass-2-fill: rgb(255 255 255 / 0.055);
+  --vg-glass-2-blur: 30px;
+  --vg-glass-2-dim: 0.6;
+  --vg-glass-2-edge: rgb(255 255 255 / 0.19);
+  --vg-glass-2-solid: #19191c;
+
+  --vg-glass-3-fill: rgb(28 28 31 / 0.62);
+  --vg-glass-3-blur: 44px;
+  --vg-glass-3-dim: 0.56;
+  --vg-glass-3-edge: rgb(255 255 255 / 0.24);
+  --vg-glass-3-solid: #1d1d20;
+
+  /* Grain: a 160px noise tile, rasterised once and repeated. The canvas grain is barely there;
+     it stops large black areas from looking like a switched-off screen. */
+  --vg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  --vg-grain-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  --vg-grain-size: 160px;
+
+  /* Type. SF Pro on Apple devices (the system font), Inter everywhere else. */
+  --vg-font-sans: -apple-system, BlinkMacSystemFont, var(--font-vanguard, 'Inter'), 'Segoe UI', ui-sans-serif, sans-serif;
+  --vg-font-mono: var(--font-vanguard-mono, ui-monospace), ui-monospace, 'SF Mono', monospace;
+
+  /* Motion */
+  --vg-dur-press: 120ms;
+  --vg-dur-pop: 200ms;
+  --vg-dur-frost: 320ms;
+  --vg-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vg-ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+
+  /* Layers */
+  --vg-z-sticky: 20;
+  --vg-z-popover: 40;
+  --vg-z-overlay: 50;
+  --vg-z-toast: 70;
+  --vg-z-tooltip: 80;
+}
+
+@theme inline {
+  --color-canvas: var(--vg-black);
+  --color-surface-1: var(--vg-surface-1);
+  --color-surface-2: var(--vg-surface-2);
+  --color-surface-3: var(--vg-surface-3);
+  --color-surface-4: var(--vg-surface-4);
+  --color-line: var(--vg-line);
+  --color-line-strong: var(--vg-line-strong);
+  --color-line-control: var(--vg-line-control);
+  --color-ink: var(--vg-ink);
+  --color-ink-2: var(--vg-ink-2);
+  --color-ink-3: var(--vg-ink-3);
+  --color-gel: var(--vg-gel);
+  --color-gel-ink: var(--vg-gel-ink);
+  --color-gel-soft: var(--vg-gel-soft);
+  --color-good: var(--vg-good);
+  --color-warn: var(--vg-warn);
+  --color-bad: var(--vg-bad);
+  --color-chart-1: var(--vg-chart-1);
+  --color-chart-2: var(--vg-chart-2);
+  --color-chart-3: var(--vg-chart-3);
+
+  --font-sans: var(--vg-font-sans);
+  --font-mono: var(--vg-font-mono);
+
+  --ease-vg-out: var(--vg-ease-out);
+  --ease-vg-in-out: var(--vg-ease-in-out);
+}
+
+@theme {
+  /* A classical scale (12 14 16 18 24 36 48 72). Tracking tightens as size grows. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: 0.01em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-small--letter-spacing: 0.003em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+  --text-lead--letter-spacing: -0.004em;
+  --text-title-3: 1.5rem;
+  --text-title-3--line-height: 1.875rem;
+  --text-title-3--letter-spacing: -0.014em;
+  --text-title-2: 2.25rem;
+  --text-title-2--line-height: 2.5rem;
+  --text-title-2--letter-spacing: -0.024em;
+  --text-title-1: 3rem;
+  --text-title-1--line-height: 3.125rem;
+  --text-title-1--letter-spacing: -0.03em;
+  --text-display: 4.5rem;
+  --text-display--line-height: 4.5rem;
+  --text-display--letter-spacing: -0.036em;
+
+  /* Radii follow hierarchy: small things are tighter, overlays are softest. */
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+  --radius-overlay: 1.25rem;
+}
+
+/* Glass. Depth 2 is the default; glass-1 and glass-3 only change the variables. */
+@utility glass {
+  background-color: var(--glass-fill, var(--vg-glass-2-fill));
+  background-image: var(--vg-grain);
+  background-size: var(--vg-grain-size);
+  -webkit-backdrop-filter: blur(var(--glass-blur, var(--vg-glass-2-blur))) saturate(0.85)
+    brightness(var(--glass-dim, var(--vg-glass-2-dim)));
+  backdrop-filter: blur(var(--glass-blur, var(--vg-glass-2-blur))) saturate(0.85)
+    brightness(var(--glass-dim, var(--vg-glass-2-dim)));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge, var(--vg-glass-2-edge)),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 -24px 48px -32px rgb(0 0 0 / 0.55);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: var(--glass-solid, var(--vg-glass-2-solid));
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-solid, var(--vg-glass-2-solid));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  @media (forced-colors: active) {
+    outline: 1px solid CanvasText;
+  }
+}
+
+@utility glass-1 {
+  --glass-fill: var(--vg-glass-1-fill);
+  --glass-blur: var(--vg-glass-1-blur);
+  --glass-dim: var(--vg-glass-1-dim);
+  --glass-edge: var(--vg-glass-1-edge);
+  --glass-solid: var(--vg-glass-1-solid);
+}
+
+@utility glass-3 {
+  --glass-fill: var(--vg-glass-3-fill);
+  --glass-blur: var(--vg-glass-3-blur);
+  --glass-dim: var(--vg-glass-3-dim);
+  --glass-edge: var(--vg-glass-3-edge);
+  --glass-solid: var(--vg-glass-3-solid);
+}
+
+/* Matte grain on any solid surface. */
+@utility grain {
+  background-image: var(--vg-grain);
+  background-size: var(--vg-grain-size);
+}
+
+@utility grain-canvas {
+  background-image: var(--vg-grain-canvas);
+  background-size: var(--vg-grain-size);
+}
+
+/* Readouts: numbers and data. Tabular figures so columns line up, slightly tighter, never wrapped. */
+@utility readout {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum', 'case';
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* An inset well, for inputs and tracks inside glass. */
+@utility well {
+  background-color: var(--vg-surface-1);
+  box-shadow:
+    inset 0 1px 2px 0 rgb(0 0 0 / 0.6),
+    inset 0 0 0 1px var(--vg-line);
+}
+
+/* Focus is always the gel colour, two pixels, outside the shape. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--vg-gel);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--vg-black);
+    color: var(--vg-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--vg-black);
+    background-image: var(--vg-grain-canvas);
+    background-size: var(--vg-grain-size);
+    font-family: var(--vg-font-sans);
+    font-optical-sizing: auto;
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--vg-font-mono);
+    font-stretch: 87.5%;
+    font-size: 0.875em;
+  }
+  ::selection {
+    background-color: var(--vg-gel-soft);
+    color: var(--vg-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--vg-gel);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes vg-indeterminate {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 300% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "A key on the keyboard, for shortcuts and instructions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/kbd.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { cn } from '@/lib/utils';\n\n/** A key on the keyboard, for shortcuts. Group several with KbdGroup: ⌘ K. */\nexport function Kbd({ className, ...props }: ComponentProps<'kbd'>) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      className={cn(\n        'inline-flex h-5 min-w-5 items-center justify-center rounded-[0.3125rem] bg-surface-3 px-1 font-sans! text-caption font-medium text-ink-2',\n        'shadow-[inset_0_-1px_0_rgb(0_0_0/0.5),inset_0_0_0_1px_var(--vg-line)] [font-stretch:100%]',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function KbdGroup({ className, ...props }: ComponentProps<'span'>) {\n  return <span data-slot=\"kbd-group\" className={cn('inline-flex items-center gap-0.5', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/kbd.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

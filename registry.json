@@ -1,0 +1,1340 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "vanguard",
+  "homepage": "https://vanguard-os-ui.vercel.app",
+  "items": [
+    {
+      "name": "vanguard-theme",
+      "type": "registry:theme",
+      "title": "Vanguard theme",
+      "description": "Tokens, glass, grain and focus styles. Install this first. For type, load Inter (or any font) as the CSS variable --font-vanguard; Apple devices use SF Pro automatically.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-canvas": "var(--vg-black)",
+          "color-surface-1": "var(--vg-surface-1)",
+          "color-surface-2": "var(--vg-surface-2)",
+          "color-surface-3": "var(--vg-surface-3)",
+          "color-surface-4": "var(--vg-surface-4)",
+          "color-line": "var(--vg-line)",
+          "color-line-strong": "var(--vg-line-strong)",
+          "color-line-control": "var(--vg-line-control)",
+          "color-ink": "var(--vg-ink)",
+          "color-ink-2": "var(--vg-ink-2)",
+          "color-ink-3": "var(--vg-ink-3)",
+          "color-gel": "var(--vg-gel)",
+          "color-gel-ink": "var(--vg-gel-ink)",
+          "color-gel-soft": "var(--vg-gel-soft)",
+          "color-good": "var(--vg-good)",
+          "color-warn": "var(--vg-warn)",
+          "color-bad": "var(--vg-bad)",
+          "color-chart-1": "var(--vg-chart-1)",
+          "color-chart-2": "var(--vg-chart-2)",
+          "color-chart-3": "var(--vg-chart-3)",
+          "font-sans": "var(--vg-font-sans)",
+          "font-mono": "var(--vg-font-mono)",
+          "ease-vg-out": "var(--vg-ease-out)",
+          "ease-vg-in-out": "var(--vg-ease-in-out)",
+          "text-caption": "0.75rem",
+          "text-caption--line-height": "1rem",
+          "text-caption--letter-spacing": "0.01em",
+          "text-small": "0.875rem",
+          "text-small--line-height": "1.25rem",
+          "text-small--letter-spacing": "0.003em",
+          "text-body": "1rem",
+          "text-body--line-height": "1.5rem",
+          "text-lead": "1.125rem",
+          "text-lead--line-height": "1.75rem",
+          "text-lead--letter-spacing": "-0.004em",
+          "text-title-3": "1.5rem",
+          "text-title-3--line-height": "1.875rem",
+          "text-title-3--letter-spacing": "-0.014em",
+          "text-title-2": "2.25rem",
+          "text-title-2--line-height": "2.5rem",
+          "text-title-2--letter-spacing": "-0.024em",
+          "text-title-1": "3rem",
+          "text-title-1--line-height": "3.125rem",
+          "text-title-1--letter-spacing": "-0.03em",
+          "text-display": "4.5rem",
+          "text-display--line-height": "4.5rem",
+          "text-display--letter-spacing": "-0.036em",
+          "radius-control": "0.5rem",
+          "radius-panel": "0.875rem",
+          "radius-overlay": "1.25rem"
+        },
+        "light": {
+          "vg-black": "#000000",
+          "vg-surface-1": "#0f0f10",
+          "vg-surface-2": "#18181a",
+          "vg-surface-3": "#222225",
+          "vg-surface-4": "#2d2d31",
+          "vg-line": "rgb(255 255 255 / 0.08)",
+          "vg-line-strong": "rgb(255 255 255 / 0.15)",
+          "vg-line-control": "rgb(255 255 255 / 0.42)",
+          "vg-ink": "#ededef",
+          "vg-ink-2": "#b1b1b8",
+          "vg-ink-3": "#8d8d95",
+          "vg-gel": "#a3bdff",
+          "vg-gel-ink": "#060b18",
+          "vg-gel-soft": "rgb(163 189 255 / 0.14)",
+          "vg-good": "#63d39b",
+          "vg-warn": "#eeb54e",
+          "vg-bad": "#f2766d",
+          "vg-chart-1": "#5f8df0",
+          "vg-chart-2": "#e2702a",
+          "vg-chart-3": "#0ea888",
+          "vg-glass-1-fill": "rgb(255 255 255 / 0.04)",
+          "vg-glass-1-blur": "18px",
+          "vg-glass-1-dim": "0.64",
+          "vg-glass-1-edge": "rgb(255 255 255 / 0.13)",
+          "vg-glass-1-solid": "#141416",
+          "vg-glass-2-fill": "rgb(255 255 255 / 0.055)",
+          "vg-glass-2-blur": "30px",
+          "vg-glass-2-dim": "0.6",
+          "vg-glass-2-edge": "rgb(255 255 255 / 0.19)",
+          "vg-glass-2-solid": "#19191c",
+          "vg-glass-3-fill": "rgb(28 28 31 / 0.62)",
+          "vg-glass-3-blur": "44px",
+          "vg-glass-3-dim": "0.56",
+          "vg-glass-3-edge": "rgb(255 255 255 / 0.24)",
+          "vg-glass-3-solid": "#1d1d20",
+          "vg-grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E\")",
+          "vg-grain-canvas": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E\")",
+          "vg-grain-size": "160px",
+          "vg-font-sans": "-apple-system, BlinkMacSystemFont, var(--font-vanguard, 'Inter'), 'Segoe UI', ui-sans-serif, sans-serif",
+          "vg-font-mono": "var(--font-vanguard-mono, ui-monospace), ui-monospace, 'SF Mono', monospace",
+          "vg-dur-press": "120ms",
+          "vg-dur-pop": "200ms",
+          "vg-dur-frost": "320ms",
+          "vg-ease-out": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "vg-ease-in-out": "cubic-bezier(0.6, 0, 0.3, 1)",
+          "vg-z-sticky": "20",
+          "vg-z-popover": "40",
+          "vg-z-overlay": "50",
+          "vg-z-toast": "70",
+          "vg-z-tooltip": "80"
+        }
+      },
+      "css": {
+        "@utility glass": {
+          "background-color": "var(--glass-fill, var(--vg-glass-2-fill))",
+          "background-image": "var(--vg-grain)",
+          "background-size": "var(--vg-grain-size)",
+          "-webkit-backdrop-filter": "blur(var(--glass-blur, var(--vg-glass-2-blur))) saturate(0.85)\n    brightness(var(--glass-dim, var(--vg-glass-2-dim)))",
+          "backdrop-filter": "blur(var(--glass-blur, var(--vg-glass-2-blur))) saturate(0.85)\n    brightness(var(--glass-dim, var(--vg-glass-2-dim)))",
+          "box-shadow": "inset 0 1px 0 0 var(--glass-edge, var(--vg-glass-2-edge)),\n    inset 0 0 0 1px rgb(255 255 255 / 0.06),\n    inset 0 -24px 48px -32px rgb(0 0 0 / 0.55)",
+          "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))": {
+            "background-color": "var(--glass-solid, var(--vg-glass-2-solid))"
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "background-color": "var(--glass-solid, var(--vg-glass-2-solid))",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          },
+          "@media (forced-colors: active)": {
+            "outline": "1px solid CanvasText"
+          }
+        },
+        "@utility glass-1": {
+          "--glass-fill": "var(--vg-glass-1-fill)",
+          "--glass-blur": "var(--vg-glass-1-blur)",
+          "--glass-dim": "var(--vg-glass-1-dim)",
+          "--glass-edge": "var(--vg-glass-1-edge)",
+          "--glass-solid": "var(--vg-glass-1-solid)"
+        },
+        "@utility glass-3": {
+          "--glass-fill": "var(--vg-glass-3-fill)",
+          "--glass-blur": "var(--vg-glass-3-blur)",
+          "--glass-dim": "var(--vg-glass-3-dim)",
+          "--glass-edge": "var(--vg-glass-3-edge)",
+          "--glass-solid": "var(--vg-glass-3-solid)"
+        },
+        "@utility grain": {
+          "background-image": "var(--vg-grain)",
+          "background-size": "var(--vg-grain-size)"
+        },
+        "@utility grain-canvas": {
+          "background-image": "var(--vg-grain-canvas)",
+          "background-size": "var(--vg-grain-size)"
+        },
+        "@utility readout": {
+          "font-variant-numeric": "tabular-nums",
+          "font-feature-settings": "'tnum', 'case'",
+          "letter-spacing": "-0.01em",
+          "white-space": "nowrap"
+        },
+        "@utility well": {
+          "background-color": "var(--vg-surface-1)",
+          "box-shadow": "inset 0 1px 2px 0 rgb(0 0 0 / 0.6),\n    inset 0 0 0 1px var(--vg-line)"
+        },
+        "@utility focus-ring": {
+          "&:focus-visible": {
+            "outline": "2px solid var(--vg-gel)",
+            "outline-offset": "2px"
+          }
+        },
+        "@layer base": {
+          ":root": {
+            "color-scheme": "dark"
+          },
+          "html": {
+            "background-color": "var(--vg-black)",
+            "color": "var(--vg-ink)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale",
+            "text-rendering": "optimizeLegibility"
+          },
+          "body": {
+            "background-color": "var(--vg-black)",
+            "background-image": "var(--vg-grain-canvas)",
+            "background-size": "var(--vg-grain-size)",
+            "font-family": "var(--vg-font-sans)",
+            "font-optical-sizing": "auto"
+          },
+          "code,\n  kbd,\n  pre,\n  samp": {
+            "font-family": "var(--vg-font-mono)",
+            "font-stretch": "87.5%",
+            "font-size": "0.875em"
+          },
+          "::selection": {
+            "background-color": "var(--vg-gel-soft)",
+            "color": "var(--vg-ink)"
+          },
+          ":focus-visible": {
+            "outline": "2px solid var(--vg-gel)",
+            "outline-offset": "2px"
+          }
+        },
+        "@keyframes vg-indeterminate": {
+          "from": {
+            "translate": "-100% 0"
+          },
+          "to": {
+            "translate": "300% 0"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*,\n  *::before,\n  *::after": {
+            "transition-duration": "1ms !important",
+            "animation-duration": "1ms !important",
+            "animation-iteration-count": "1 !important"
+          }
+        }
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utilities",
+      "description": "cn() with Vanguard-aware class merging, and cnState() for Base UI class functions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/vanguard/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "surfaces",
+      "type": "registry:lib",
+      "title": "Popup surfaces",
+      "description": "Shared classes for menus, selects, comboboxes and popovers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/lib/surfaces.ts",
+          "type": "registry:lib",
+          "target": "@lib/surfaces.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart-core",
+      "type": "registry:component",
+      "title": "Chart core",
+      "description": "Chart colours, tick maths, the legend and the chart/table switch shared by every chart.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/segmented-control.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/lib/chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/chart.ts"
+        },
+        {
+          "path": "registry/vanguard/charts/chart-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/chart-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "backdrop",
+      "type": "registry:ui",
+      "title": "Backdrop",
+      "description": "The light glass needs. Dim softboxes behind the content, set up as key, rim or split lighting.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/backdrop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/backdrop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass",
+      "type": "registry:ui",
+      "title": "Glass",
+      "description": "Smoked, frosted glass at three depths. Only put it directly on a Backdrop; inside it, use solid surfaces.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/glass.tsx",
+          "type": "registry:ui",
+          "target": "@ui/glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A glass panel with a header, content and footer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/glass.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A hairline between groups of content.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Primary, secondary, ghost and danger buttons in three sizes, plus IconButton for icon-only actions.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed, like bold in a text editor.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Pick one of a few options that change a view, like a time range. Exactly one is always selected.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Groups a label, a control, a description and an error message, and connects them for screen readers.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text input, set in a matte well. Inside a Field it picks up the label and validation state.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text input that the person can resize.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/input.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Pick one value from a list. The chosen item lines up over the trigger, like a native menu.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/input.json",
+        "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text input that filters a long list as you type.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/input.json",
+        "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "On or off, or partly on for a group. Checked boxes fill with gel.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "Pick exactly one of a short list of options that all stay visible.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A setting that takes effect immediately, like turning alerts on.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Choose a number from a range by dragging. Pass two values for a range.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "A one-time code, one box per character. Pasting fills every box.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status or label. Status tones always come with a word.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A photo of a person, with their initials while it loads or if it fails.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key on the keyboard, for shortcuts and instructions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label on hover or focus. Solid, not glass: it is small and brief.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating glass panel anchored to a button, for small forms and details.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far along a task is. Pass null while the total is unknown.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder the size of what is loading, so nothing jumps when it arrives.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows of data. Numbers sit in readout cells, right-aligned, so their digits line up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "A headline number with its label and change. The change always has an arrow and words.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/stat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "What to show when there is nothing yet, and the action that fixes it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch between views of the same thing. The indicator slides to the active tab.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Sections that expand in place, for answers and details people may skip.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A focused task on deep glass that frosts over as it opens.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/button.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "Asks for a decision before something irreversible. Clicking outside does not close it.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/dialog.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge: details, filters, mobile navigation. Swipe it away on touch.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/button.json",
+        "https://vanguard-os-ui.vercel.app/r/dialog.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A list of actions behind a button, with checkable items, groups and shortcuts.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "Search everything and run it. Opens with ⌘K on macOS and Ctrl+K elsewhere.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/dialog.json",
+        "https://vanguard-os-ui.vercel.app/r/kbd.json",
+        "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A brief confirmation that something happened. They stack, and swipe or time out.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "A floating glass bar for marketing pages that sticks to the top.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/navbar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "App navigation in a column of glass. The current page gets a gel mark.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "Where this page sits. The last crumb is the current page and is not a link.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/breadcrumbs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumbs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Move through pages of results. pageRange() picks which numbers to show.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/button.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Progress through a fixed sequence like onboarding. Numbered, because the order matters.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/ui/steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "A trend in a few pixels, for stat tiles. The number beside it is the reading.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/charts/sparkline.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:component",
+      "title": "Area chart",
+      "description": "Values over time, up to three series in a colour-blind-safe set, with a table view.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/chart-core.json",
+        "https://vanguard-os-ui.vercel.app/r/table.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/charts/area-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/area-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar chart",
+      "description": "Columns from one baseline, at most 24px wide, with hover and keyboard readouts and a table view.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/chart-core.json",
+        "https://vanguard-os-ui.vercel.app/r/table.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/charts/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "The opening of a landing page: words on the left, a live product panel on the right.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/hero.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "description": "What the product does, as short claims separated by rules rather than boxed in cards.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/feature-grid.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/feature-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing table",
+      "description": "Plans side by side with a monthly/yearly switch. The plan most people need gets deeper glass.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/badge.json",
+        "https://vanguard-os-ui.vercel.app/r/button.json",
+        "https://vanguard-os-ui.vercel.app/r/glass.json",
+        "https://vanguard-os-ui.vercel.app/r/segmented-control.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/pricing-table.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/pricing-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "One quote large and the rest beside it. No star ratings.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/avatar.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/testimonials.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/testimonials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Questions people ask before buying, answered plainly in an accordion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/accordion.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/faq.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "registry:block",
+      "title": "Call to action",
+      "description": "The closing ask, on its own lit stage.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/backdrop.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/cta.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/cta.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Brand, link columns and the small print.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/footer.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "The frame of an app: rim light, glass sidebar, content. On phones the sidebar becomes a sheet.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/backdrop.json",
+        "https://vanguard-os-ui.vercel.app/r/button.json",
+        "https://vanguard-os-ui.vercel.app/r/sheet.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/app-shell.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-section",
+      "type": "registry:block",
+      "title": "Settings section",
+      "description": "One group of settings: what it is on the left, the controls on the right, a save button below.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://vanguard-os-ui.vercel.app/r/card.json",
+        "https://vanguard-os-ui.vercel.app/r/utils.json",
+        "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vanguard/blocks/settings-section.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/settings-section.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar",
+  "title": "Navbar",
+  "description": "A floating glass bar for marketing pages that sticks to the top.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/navbar.tsx",
+      "content": "'use client';\n\nimport type { ComponentProps } from 'react';\nimport { useRender } from '@base-ui/react/use-render';\nimport { mergeProps } from '@base-ui/react/merge-props';\nimport { cn } from '@/lib/utils';\n\n/** A floating glass bar for marketing pages. Sits on the page backdrop, sticks to the top. */\nexport function Navbar({ className, children, ...props }: ComponentProps<'header'>) {\n  return (\n    <header data-slot=\"navbar\" className={cn('sticky top-3 z-(--vg-z-sticky) px-3 sm:top-4 sm:px-6', className)} {...props}>\n      <div className=\"glass mx-auto flex h-14 max-w-6xl items-center gap-6 rounded-overlay pr-2 pl-4 sm:pl-5\">{children}</div>\n    </header>\n  );\n}\n\nexport function NavbarLinks({ className, ...props }: ComponentProps<'nav'>) {\n  return <nav data-slot=\"navbar-links\" className={cn('hidden items-center gap-1 md:flex', className)} {...props} />;\n}\n\nexport interface NavbarLinkProps extends useRender.ComponentProps<'a'> {\n  active?: boolean;\n}\n\n/** A link in the bar. Use `render={<Link href=\"…\" />}` for client-side navigation. */\nexport function NavbarLink({ render, active, className, ...props }: NavbarLinkProps) {\n  return useRender({\n    defaultTagName: 'a',\n    render,\n    props: mergeProps<'a'>(\n      {\n        'aria-current': active ? 'page' : undefined,\n        className: cn(\n          'rounded-control px-3 py-1.5 text-small text-ink-2 transition-colors hover:bg-white/6 hover:text-ink focus-ring',\n          active && 'text-ink',\n          className,\n        ),\n      },\n      props,\n    ),\n  });\n}\n\nexport function NavbarActions({ className, ...props }: ComponentProps<'div'>) {\n  return <div data-slot=\"navbar-actions\" className={cn('ml-auto flex items-center gap-2', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/navbar.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

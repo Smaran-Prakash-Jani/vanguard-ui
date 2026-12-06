@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "title": "Alert dialog",
+  "description": "Asks for a decision before something irreversible. Clicking outside does not close it.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/dialog.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/alert-dialog.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';\nimport { cn, cnState } from '@/lib/utils';\nimport { frostPopupClass, overlayBackdropClass } from '@/components/ui/dialog';\n\n/**\n * A dialog that asks for a decision before something irreversible. It has no close button and\n * clicking outside does nothing: the person has to choose. Name the action on the button (\"Delete monitor\").\n */\nexport const AlertDialog = BaseAlertDialog.Root;\nexport const AlertDialogTrigger = BaseAlertDialog.Trigger;\nexport const AlertDialogClose = BaseAlertDialog.Close;\n\nexport function AlertDialogContent({ className, ...props }: BaseAlertDialog.Popup.Props) {\n  return (\n    <BaseAlertDialog.Portal>\n      <BaseAlertDialog.Backdrop className={overlayBackdropClass} />\n      <BaseAlertDialog.Viewport className=\"fixed inset-0 z-(--vg-z-overlay) grid place-items-center overflow-y-auto p-4\">\n        <BaseAlertDialog.Popup\n          data-slot=\"alert-dialog\"\n          className={cnState(\n            cn(\n              frostPopupClass,\n              'flex w-full max-w-sm flex-col gap-5 rounded-overlay p-6',\n              'data-ending-style:scale-[0.97] data-starting-style:scale-[0.97]',\n            ),\n            className,\n          )}\n          {...props}\n        />\n      </BaseAlertDialog.Viewport>\n    </BaseAlertDialog.Portal>\n  );\n}\n\nexport function AlertDialogHeader({ className, ...props }: ComponentProps<'div'>) {\n  return <div className={cn('flex flex-col gap-1.5', className)} {...props} />;\n}\n\nexport function AlertDialogTitle({ className, ...props }: BaseAlertDialog.Title.Props) {\n  return <BaseAlertDialog.Title className={cnState('text-title-3 font-semibold text-ink', className)} {...props} />;\n}\n\nexport function AlertDialogDescription({ className, ...props }: BaseAlertDialog.Description.Props) {\n  return <BaseAlertDialog.Description className={cnState('text-small text-ink-2', className)} {...props} />;\n}\n\nexport function AlertDialogFooter({ className, ...props }: ComponentProps<'div'>) {\n  return <div className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/alert-dialog.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

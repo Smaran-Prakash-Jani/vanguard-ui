@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "title": "Table",
+  "description": "Rows of data. Numbers sit in readout cells, right-aligned, so their digits line up.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/table.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { cn } from '@/lib/utils';\n\n/**\n * A data table. Numbers go in `readout` cells, right-aligned, so their digits line up.\n * If the table can scroll sideways, pass `scrollLabel` so keyboard users can focus and scroll it.\n */\nexport function Table({ className, scrollLabel, ...props }: ComponentProps<'table'> & { scrollLabel?: string }) {\n  return (\n    <div\n      data-slot=\"table-container\"\n      className=\"relative w-full overflow-x-auto rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gel\"\n      {...(scrollLabel ? { role: 'region', 'aria-label': scrollLabel, tabIndex: 0 } : {})}\n    >\n      <table data-slot=\"table\" className={cn('w-full caption-bottom border-collapse text-small', className)} {...props} />\n    </div>\n  );\n}\n\nexport function TableHeader({ className, ...props }: ComponentProps<'thead'>) {\n  return <thead data-slot=\"table-header\" className={cn('[&_tr]:border-b [&_tr]:border-line', className)} {...props} />;\n}\n\nexport function TableBody({ className, ...props }: ComponentProps<'tbody'>) {\n  return <tbody data-slot=\"table-body\" className={cn('[&_tr:last-child]:border-0', className)} {...props} />;\n}\n\nexport function TableFooter({ className, ...props }: ComponentProps<'tfoot'>) {\n  return <tfoot data-slot=\"table-footer\" className={cn('border-t border-line font-medium', className)} {...props} />;\n}\n\nexport function TableRow({ className, ...props }: ComponentProps<'tr'>) {\n  return (\n    <tr\n      data-slot=\"table-row\"\n      className={cn('border-b border-line transition-colors hover:bg-white/[0.025] data-[state=selected]:bg-gel-soft', className)}\n      {...props}\n    />\n  );\n}\n\nexport function TableHead({ className, ...props }: ComponentProps<'th'>) {\n  return (\n    <th\n      data-slot=\"table-head\"\n      className={cn(\n        'h-10 px-3 text-left align-middle font-medium whitespace-nowrap text-ink-2 [&:has([role=checkbox])]:w-10',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TableCell({ className, ...props }: ComponentProps<'td'>) {\n  return <td data-slot=\"table-cell\" className={cn('px-3 py-2.5 align-middle text-ink', className)} {...props} />;\n}\n\nexport function TableCaption({ className, ...props }: ComponentProps<'caption'>) {\n  return <caption data-slot=\"table-caption\" className={cn('mt-3 text-caption text-ink-2', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/table.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

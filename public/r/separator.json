@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "A hairline between groups of content.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/separator.tsx",
+      "content": "import { Separator as BaseSeparator } from '@base-ui/react/separator';\nimport { cnState } from '@/lib/utils';\n\n/** A hairline between groups of content. Vertical separators need a height from their parent. */\nexport function Separator({ className, orientation = 'horizontal', ...props }: BaseSeparator.Props) {\n  return (\n    <BaseSeparator\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cnState(orientation === 'vertical' ? 'w-px self-stretch bg-line' : 'h-px w-full bg-line', className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/separator.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

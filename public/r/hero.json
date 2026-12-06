@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "title": "Hero",
+  "description": "The opening of a landing page: words on the left, a live product panel on the right.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/hero.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface HeroProps {\n  title: ReactNode;\n  description: ReactNode;\n  /** Buttons. The first should be the primary action. */\n  actions?: ReactNode;\n  /** A line under the actions: a reassurance, not a slogan (\"Free for 10 monitors. No card.\"). */\n  note?: ReactNode;\n  /** The visual: ideally a live product panel built from real components, not a screenshot. */\n  aside?: ReactNode;\n  className?: string;\n}\n\n/** The opening of a landing page: words on the left, the product on the right. Put a Backdrop behind the page.\n *  Like every block, it responds to the width of its container, not the window. */\nexport function Hero({ title, description, actions, note, aside, className }: HeroProps) {\n  return (\n    <section data-slot=\"hero\" className={cn('@container', className)}>\n      <div className=\"mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-4 pt-16 pb-20 sm:px-6 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @5xl:pt-24\">\n        <div className=\"flex min-w-0 max-w-xl flex-col gap-6\">\n          <h1 className=\"text-title-1 font-semibold text-balance text-ink @2xl:text-[3.75rem] @2xl:leading-[1.04]\">{title}</h1>\n          <p className=\"text-lead text-pretty text-ink-2\">{description}</p>\n          {actions && <div className=\"flex flex-wrap items-center gap-3 pt-2\">{actions}</div>}\n          {note && <div className=\"text-small text-ink-2\">{note}</div>}\n        </div>\n        {aside && <div className=\"min-w-0\">{aside}</div>}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/hero.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

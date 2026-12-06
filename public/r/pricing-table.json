@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-table",
+  "title": "Pricing table",
+  "description": "Plans side by side with a monthly/yearly switch. The plan most people need gets deeper glass.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/badge.json",
+    "https://vanguard-os-ui.vercel.app/r/button.json",
+    "https://vanguard-os-ui.vercel.app/r/glass.json",
+    "https://vanguard-os-ui.vercel.app/r/segmented-control.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/pricing-table.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\nimport { CheckIcon } from 'lucide-react';\nimport { cn } from '@/lib/utils';\nimport { Badge } from '@/components/ui/badge';\nimport { Button } from '@/components/ui/button';\nimport { glassVariants } from '@/components/ui/glass';\nimport { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';\n\nexport interface Plan {\n  name: string;\n  description: string;\n  /** Price per month in whole currency units; `null` for \"talk to us\". */\n  price: { monthly: number | null; yearly: number | null };\n  features: string[];\n  cta: { label: string; href: string };\n  /** The plan most people should pick. Gets deeper glass and a note. */\n  featured?: string;\n}\n\nexport interface PricingTableProps {\n  plans: Plan[];\n  currency?: string;\n  /** e.g. \"2 months free\". Shown on the yearly option. */\n  yearlyNote?: string;\n  className?: string;\n}\n\n/** Plans side by side, with a monthly/yearly switch. Prices are readouts so they line up. */\nexport function PricingTable({ plans, currency = '$', yearlyNote, className }: PricingTableProps) {\n  const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly');\n  return (\n    <div data-slot=\"pricing-table\" className={cn('@container flex flex-col items-center gap-10', className)}>\n      <SegmentedControl aria-label=\"Billing period\" value={billing} onValueChange={(v) => setBilling(v as typeof billing)}>\n        <SegmentedControlItem value=\"monthly\">Monthly</SegmentedControlItem>\n        <SegmentedControlItem value=\"yearly\">\n          Yearly{yearlyNote && <span className=\"text-caption text-gel\">{yearlyNote}</span>}\n        </SegmentedControlItem>\n      </SegmentedControl>\n      <ul className=\"mx-auto grid w-full max-w-md gap-4 @3xl:max-w-none @3xl:grid-cols-3\">\n        {plans.map((p) => {\n          const price = p.price[billing];\n          return (\n            <li\n              key={p.name}\n              className={cn(\n                glassVariants({ depth: p.featured ? 2 : 1 }),\n                'flex flex-col gap-6 p-6',\n                p.featured && 'shadow-[inset_0_1px_0_0_rgb(255_255_255/0.32),inset_0_0_0_1px_rgb(255_255_255/0.1)]',\n              )}\n            >\n              <div className=\"flex flex-col gap-2\">\n                <div className=\"flex items-center justify-between gap-3\">\n                  <h3 className=\"text-title-3 font-semibold text-ink\">{p.name}</h3>\n                  {p.featured && <Badge tone=\"gel\">{p.featured}</Badge>}\n                </div>\n                <p className=\"text-small text-ink-2\">{p.description}</p>\n              </div>\n              <p className=\"flex items-baseline gap-1.5\">\n                {price === null ? (\n                  <span className=\"text-title-2 font-semibold text-ink\">Let’s talk</span>\n                ) : (\n                  <>\n                    <span className=\"readout text-title-1 font-semibold text-ink\">\n                      {currency}\n                      {price}\n                    </span>\n                    <span className=\"text-small text-ink-2\">\n                      per month{billing === 'yearly' && price > 0 ? ', billed yearly' : ''}\n                    </span>\n                  </>\n                )}\n              </p>\n              <Button\n                variant={p.featured ? 'primary' : 'secondary'}\n                render={<a href={p.cta.href} />}\n                nativeButton={false}\n                className=\"w-full\"\n              >\n                {p.cta.label}\n              </Button>\n              <ul className=\"flex flex-col gap-2.5 text-small text-ink-2\">\n                {p.features.map((f) => (\n                  <li key={f} className=\"flex gap-2.5\">\n                    <CheckIcon aria-hidden className=\"mt-0.5 size-4 shrink-0 text-ink\" />\n                    {f}\n                  </li>\n                ))}\n              </ul>\n            </li>\n          );\n        })}\n      </ul>\n    </div>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/pricing-table.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A multi-line text input that the person can resize.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/input.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/textarea.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { Input as BaseInput } from '@base-ui/react/input';\nimport { cn } from '@/lib/utils';\nimport { inputClass } from '@/components/ui/input';\n\n/** A multi-line text input. Grows with the user's drag; inside a Field it picks up the label. */\nexport function Textarea({ className, rows = 4, ...props }: ComponentProps<'textarea'>) {\n  return (\n    <BaseInput\n      data-slot=\"textarea\"\n      render={<textarea rows={rows} {...props} />}\n      className={cn(inputClass, 'h-auto min-h-20 resize-y py-2 leading-5', className)}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/textarea.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

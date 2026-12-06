@@ -1,0 +1,8 @@
+import type { Metadata } from 'next';
+import { SignUpForm } from './sign-up-form';
+
+export const metadata: Metadata = { title: 'Create an account · Nightjar', description: 'A sign-up template from Vanguard OS.' };
+
+export default function SignUpPage() {
+  return <SignUpForm />;
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A button that stays pressed, like bold in a text editor.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/toggle.tsx",
+      "content": "import { Toggle as BaseToggle } from '@base-ui/react/toggle';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cnState } from '@/lib/utils';\n\nexport const toggleVariants = cva(\n  [\n    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-control text-small font-medium whitespace-nowrap text-ink-2',\n    'transition-[background-color,color,box-shadow] duration-(--vg-dur-press) ease-vg-out hover:text-ink focus-ring',\n    'data-pressed:bg-surface-4 data-pressed:text-ink data-pressed:shadow-[inset_0_1px_0_rgb(255_255_255/0.1)]',\n    'data-disabled:pointer-events-none data-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0',\n  ],\n  {\n    variants: {\n      size: { sm: 'h-8 min-w-8 px-2', md: 'h-9 min-w-9 px-2.5', lg: 'h-11 min-w-11 px-3' },\n    },\n    defaultVariants: { size: 'md' },\n  },\n);\n\nexport interface ToggleProps extends BaseToggle.Props, VariantProps<typeof toggleVariants> {}\n\n/** A button that stays pressed. Give icon-only toggles an aria-label. */\nexport function Toggle({ size, className, ...props }: ToggleProps) {\n  return <BaseToggle data-slot=\"toggle\" className={cnState(toggleVariants({ size }), className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/toggle.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Switch between views of the same thing. The indicator slides to the active tab.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/tabs.tsx",
+      "content": "import { Tabs as BaseTabs } from '@base-ui/react/tabs';\nimport { cn, cnState } from '@/lib/utils';\n\nexport const Tabs = ({ className, ...props }: BaseTabs.Root.Props) => (\n  <BaseTabs.Root data-slot=\"tabs\" className={cnState('flex flex-col gap-4', className)} {...props} />\n);\n\n/** The tab row: a well with a solid indicator that slides to the active tab. */\nexport function TabsList({ className, children, ...props }: BaseTabs.List.Props) {\n  return (\n    <BaseTabs.List\n      data-slot=\"tabs-list\"\n      className={cnState('well relative z-0 inline-flex w-fit items-center gap-0.5 rounded-control p-1', className)}\n      {...props}\n    >\n      {children}\n      <BaseTabs.Indicator\n        className={cn(\n          'absolute top-(--active-tab-top) left-0 -z-1 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left)',\n          'rounded-[0.3125rem] bg-surface-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)]',\n          'transition-[translate,width] duration-(--vg-dur-pop) ease-vg-out',\n        )}\n      />\n    </BaseTabs.List>\n  );\n}\n\nexport function TabsTab({ className, ...props }: BaseTabs.Tab.Props) {\n  return (\n    <BaseTabs.Tab\n      data-slot=\"tabs-tab\"\n      className={cnState(\n        [\n          'inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[0.3125rem] px-3 text-small font-medium whitespace-nowrap text-ink-2',\n          'transition-colors duration-(--vg-dur-press) hover:text-ink data-active:text-ink focus-ring',\n          'data-disabled:pointer-events-none data-disabled:opacity-45 [&_svg]:size-4',\n        ],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TabsPanel({ className, ...props }: BaseTabs.Panel.Props) {\n  return <BaseTabs.Panel data-slot=\"tabs-panel\" className={cnState('outline-none focus-ring', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/tabs.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

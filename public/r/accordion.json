@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Sections that expand in place, for answers and details people may skip.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/accordion.tsx",
+      "content": "import { Accordion as BaseAccordion } from '@base-ui/react/accordion';\nimport { ChevronDownIcon } from 'lucide-react';\nimport { cnState } from '@/lib/utils';\n\n/** Sections that expand in place. Pass `multiple` to let more than one stay open. */\nexport function Accordion({ className, ...props }: BaseAccordion.Root.Props) {\n  return <BaseAccordion.Root data-slot=\"accordion\" className={cnState('flex w-full flex-col', className)} {...props} />;\n}\n\nexport function AccordionItem({ className, ...props }: BaseAccordion.Item.Props) {\n  return <BaseAccordion.Item data-slot=\"accordion-item\" className={cnState('border-b border-line', className)} {...props} />;\n}\n\nexport function AccordionTrigger({ className, children, ...props }: BaseAccordion.Trigger.Props) {\n  return (\n    <BaseAccordion.Header className=\"flex\">\n      <BaseAccordion.Trigger\n        data-slot=\"accordion-trigger\"\n        className={cnState(\n          [\n            'group flex flex-1 cursor-pointer items-center justify-between gap-4 rounded-control py-4 text-left text-body font-medium text-ink',\n            'transition-colors hover:text-white focus-ring',\n          ],\n          className,\n        )}\n        {...props}\n      >\n        {children}\n        <ChevronDownIcon\n          aria-hidden\n          className=\"size-4 shrink-0 text-ink-2 transition-transform duration-(--vg-dur-pop) ease-vg-out group-data-panel-open:rotate-180\"\n        />\n      </BaseAccordion.Trigger>\n    </BaseAccordion.Header>\n  );\n}\n\nexport function AccordionContent({ className, children, ...props }: BaseAccordion.Panel.Props) {\n  return (\n    <BaseAccordion.Panel\n      data-slot=\"accordion-content\"\n      className={cnState(\n        'h-(--accordion-panel-height) overflow-hidden transition-[height] duration-(--vg-dur-pop) ease-vg-out data-ending-style:h-0 data-starting-style:h-0',\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"pb-4 text-body text-ink-2\">{children}</div>\n    </BaseAccordion.Panel>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/accordion.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

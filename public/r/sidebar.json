@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "App navigation in a column of glass. The current page gets a gel mark.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/sidebar.tsx",
+      "content": "'use client';\n\nimport type { ComponentProps } from 'react';\nimport { useRender } from '@base-ui/react/use-render';\nimport { mergeProps } from '@base-ui/react/merge-props';\nimport { cn } from '@/lib/utils';\n\n/** App navigation: a column of glass on the page backdrop. Collapse it into a Sheet on small screens. */\nexport function Sidebar({ className, ...props }: ComponentProps<'aside'>) {\n  return (\n    <aside\n      data-slot=\"sidebar\"\n      className={cn('glass flex w-60 shrink-0 flex-col gap-6 rounded-overlay p-3 text-small', className)}\n      {...props}\n    />\n  );\n}\n\nexport function SidebarHeader({ className, ...props }: ComponentProps<'div'>) {\n  return <div className={cn('flex items-center gap-2.5 px-2 pt-1', className)} {...props} />;\n}\n\nexport interface SidebarSectionProps extends ComponentProps<'nav'> {\n  /** A short heading for the group. Also names the navigation landmark. */\n  label?: string;\n}\n\nexport function SidebarSection({ label, className, children, ...props }: SidebarSectionProps) {\n  return (\n    <nav aria-label={label} className={cn('flex flex-col gap-0.5', className)} {...props}>\n      {label && <h2 className=\"px-2.5 pb-1.5 text-caption font-medium text-ink-2\">{label}</h2>}\n      {children}\n    </nav>\n  );\n}\n\nexport interface SidebarItemProps extends useRender.ComponentProps<'a'> {\n  active?: boolean;\n}\n\n/** One destination. Use `render={<Link href=\"…\" />}` with Next.js. The current page gets a gel mark. */\nexport function SidebarItem({ render, active, className, ...props }: SidebarItemProps) {\n  return useRender({\n    defaultTagName: 'a',\n    render,\n    props: mergeProps<'a'>(\n      {\n        'aria-current': active ? 'page' : undefined,\n        className: cn(\n          'relative flex h-9 items-center gap-2.5 rounded-[0.625rem] px-2.5 text-ink-2 transition-colors',\n          'hover:bg-white/6 hover:text-ink focus-ring [&_svg]:size-4 [&_svg]:shrink-0',\n          active &&\n            'bg-surface-4 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] before:absolute before:inset-y-2.5 before:-left-3 before:w-0.5 before:rounded-full before:bg-gel',\n          className,\n        ),\n      },\n      props,\n    ),\n  });\n}\n\nexport function SidebarFooter({ className, ...props }: ComponentProps<'div'>) {\n  return <div className={cn('mt-auto flex flex-col gap-2', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/sidebar.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

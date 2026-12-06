@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "Slider",
+  "description": "Choose a number from a range by dragging. Pass two values for a range.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/slider.tsx",
+      "content": "import { Slider as BaseSlider } from '@base-ui/react/slider';\nimport { cnState } from '@/lib/utils';\n\n/** A slider. Pass an array to `defaultValue` or `value` for a range with two thumbs. */\nexport function Slider({ className, defaultValue, value, ...props }: BaseSlider.Root.Props) {\n  const current = value ?? defaultValue;\n  const thumbs = Array.isArray(current) ? current.length : 1;\n  return (\n    <BaseSlider.Root\n      data-slot=\"slider\"\n      defaultValue={defaultValue}\n      value={value}\n      className={cnState('w-full data-disabled:opacity-45', className)}\n      {...props}\n    >\n      <BaseSlider.Control className=\"flex h-5 w-full cursor-pointer touch-none items-center select-none\">\n        <BaseSlider.Track className=\"well relative h-1.5 w-full rounded-full\">\n          <BaseSlider.Indicator className=\"rounded-full bg-gel\" />\n          {Array.from({ length: thumbs }, (_, i) => (\n            <BaseSlider.Thumb\n              key={i}\n              index={thumbs > 1 ? i : undefined}\n              className={cnState(\n                [\n                  'size-4 rounded-full bg-ink shadow-[0_1px_3px_rgb(0_0_0/0.6),inset_0_-1px_0_rgb(0_0_0/0.15)]',\n                  'transition-[scale] duration-(--vg-dur-press) data-dragging:scale-110',\n                  'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gel',\n                ],\n                undefined,\n              )}\n            />\n          ))}\n        </BaseSlider.Track>\n      </BaseSlider.Control>\n    </BaseSlider.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/slider.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

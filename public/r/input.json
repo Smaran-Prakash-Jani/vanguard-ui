@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "A single-line text input, set in a matte well. Inside a Field it picks up the label and validation state.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/input.tsx",
+      "content": "import { Input as BaseInput } from '@base-ui/react/input';\nimport { cn, cnState } from '@/lib/utils';\n\nexport const inputClass = cn(\n  'well h-9 w-full min-w-0 rounded-control px-3 text-small text-ink placeholder:text-ink-3',\n  'transition-shadow duration-(--vg-dur-press) outline-none',\n  'focus-visible:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.6),inset_0_0_0_1px_var(--vg-gel),0_0_0_3px_var(--vg-gel-soft)]',\n  'data-invalid:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.6),inset_0_0_0_1px_var(--vg-bad)]',\n  'data-disabled:cursor-not-allowed data-disabled:opacity-50',\n  'file:mr-3 file:border-0 file:bg-transparent file:text-small file:font-medium file:text-ink',\n);\n\nexport type InputProps = BaseInput.Props;\n\n/** A text input. Inside a Field it picks up the label, description and validation state. */\nexport function Input({ className, ...props }: InputProps) {\n  return <BaseInput data-slot=\"input\" className={cnState(inputClass, className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

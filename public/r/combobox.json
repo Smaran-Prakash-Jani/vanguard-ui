@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "A text input that filters a long list as you type.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/input.json",
+    "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/combobox.tsx",
+      "content": "import { Combobox as BaseCombobox } from '@base-ui/react/combobox';\nimport { CheckIcon, ChevronDownIcon, XIcon } from 'lucide-react';\nimport { cn, cnState } from '@/lib/utils';\nimport { inputClass } from '@/components/ui/input';\nimport { groupLabelClass, itemSurface, popupSurface, positionerClass } from '@/lib/surfaces';\n\n/** A text input that filters a list. Pass `items` to Combobox; render each one in ComboboxList. */\nexport const Combobox = BaseCombobox.Root;\nexport const ComboboxGroup = BaseCombobox.Group;\nexport const ComboboxCollection = BaseCombobox.Collection;\n\nexport interface ComboboxInputProps extends BaseCombobox.Input.Props {\n  /** Show a button that clears the current value. */\n  showClear?: boolean;\n}\n\nexport function ComboboxInput({ className, showClear = true, ...props }: ComboboxInputProps) {\n  return (\n    <BaseCombobox.InputGroup className=\"relative flex w-full items-center\">\n      <BaseCombobox.Input data-slot=\"combobox-input\" className={cnState(cn(inputClass, 'pr-16'), className)} {...props} />\n      <div className=\"absolute right-1 flex items-center\">\n        {showClear && (\n          <BaseCombobox.Clear\n            aria-label=\"Clear\"\n            className=\"flex size-7 cursor-pointer items-center justify-center rounded-[0.375rem] text-ink-2 hover:bg-white/6 hover:text-ink focus-ring\"\n          >\n            <XIcon className=\"size-3.5\" />\n          </BaseCombobox.Clear>\n        )}\n        <BaseCombobox.Trigger\n          aria-label=\"Show options\"\n          className=\"flex size-7 cursor-pointer items-center justify-center rounded-[0.375rem] text-ink-2 hover:bg-white/6 hover:text-ink focus-ring\"\n        >\n          <ChevronDownIcon className=\"size-4\" />\n        </BaseCombobox.Trigger>\n      </div>\n    </BaseCombobox.InputGroup>\n  );\n}\n\nexport interface ComboboxContentProps extends BaseCombobox.Popup.Props {\n  sideOffset?: number;\n  /** Shown when nothing matches the query. */\n  emptyMessage?: string;\n}\n\nexport function ComboboxContent({\n  className,\n  children,\n  sideOffset = 6,\n  emptyMessage = 'No matches.',\n  ...props\n}: ComboboxContentProps) {\n  return (\n    <BaseCombobox.Portal>\n      <BaseCombobox.Positioner className={positionerClass} sideOffset={sideOffset}>\n        <BaseCombobox.Popup\n          data-slot=\"combobox-content\"\n          className={cnState(cn(popupSurface, 'w-(--anchor-width) max-h-(--available-height) overflow-y-auto'), className)}\n          {...props}\n        >\n          <BaseCombobox.Empty className=\"px-2.5 py-2 text-small text-ink-2 empty:hidden\">{emptyMessage}</BaseCombobox.Empty>\n          {children}\n        </BaseCombobox.Popup>\n      </BaseCombobox.Positioner>\n    </BaseCombobox.Portal>\n  );\n}\n\nexport const ComboboxList = BaseCombobox.List;\n\nexport function ComboboxItem({ className, children, ...props }: BaseCombobox.Item.Props) {\n  return (\n    <BaseCombobox.Item data-slot=\"combobox-item\" className={cnState(cn(itemSurface, 'pr-8'), className)} {...props}>\n      <span className=\"truncate\">{children}</span>\n      <BaseCombobox.ItemIndicator className=\"absolute right-2.5 flex\">\n        <CheckIcon className=\"text-gel!\" />\n      </BaseCombobox.ItemIndicator>\n    </BaseCombobox.Item>\n  );\n}\n\nexport function ComboboxGroupLabel({ className, ...props }: BaseCombobox.GroupLabel.Props) {\n  return <BaseCombobox.GroupLabel className={cnState(groupLabelClass, className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/combobox.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

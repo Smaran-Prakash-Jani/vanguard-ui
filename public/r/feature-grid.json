@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-grid",
+  "title": "Feature grid",
+  "description": "What the product does, as short claims separated by rules rather than boxed in cards.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/feature-grid.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface Feature {\n  icon?: ReactNode;\n  title: string;\n  description: string;\n}\n\n/** What the product does, in short claims. Rules between items instead of boxes, so it reads as a list. */\nexport function FeatureGrid({\n  title,\n  description,\n  features,\n  className,\n}: {\n  title?: string;\n  description?: string;\n  features: Feature[];\n  className?: string;\n}) {\n  return (\n    <section\n      data-slot=\"feature-grid\"\n      className={cn('@container mx-auto flex max-w-6xl flex-col gap-12 px-4 py-20 sm:px-6', className)}\n    >\n      {(title || description) && (\n        <div className=\"flex max-w-2xl flex-col gap-3\">\n          {title && <h2 className=\"text-title-2 font-semibold text-balance text-ink\">{title}</h2>}\n          {description && <p className=\"text-lead text-ink-2\">{description}</p>}\n        </div>\n      )}\n      <ul className=\"grid gap-x-10 gap-y-10 @xl:grid-cols-2 @4xl:grid-cols-3\">\n        {features.map((f) => (\n          <li key={f.title} className=\"flex flex-col gap-2 border-t border-line pt-5\">\n            {f.icon && <span className=\"mb-2 flex text-ink-2 [&_svg]:size-5\">{f.icon}</span>}\n            <h3 className=\"text-body font-semibold text-ink\">{f.title}</h3>\n            <p className=\"text-small text-ink-2\">{f.description}</p>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/feature-grid.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

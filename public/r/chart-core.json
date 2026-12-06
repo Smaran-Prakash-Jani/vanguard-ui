@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-core",
+  "title": "Chart core",
+  "description": "Chart colours, tick maths, the legend and the chart/table switch shared by every chart.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/segmented-control.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/lib/chart.ts",
+      "content": "import { useEffect, useRef, useState } from 'react';\n\n/** The three chart colours, in order. A fourth series folds into \"Other\" or a second chart. */\nexport const CHART_COLORS = ['var(--vg-chart-1)', 'var(--vg-chart-2)', 'var(--vg-chart-3)'] as const;\n\n/** Round tick values: 0, 50, 100, 150… covering `max` in about `count` steps. */\nexport function niceTicks(max: number, count = 4): number[] {\n  if (!(max > 0)) return [0, 1];\n  const raw = max / count;\n  const mag = 10 ** Math.floor(Math.log10(raw));\n  const n = raw / mag;\n  const step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;\n  const ticks: number[] = [];\n  for (let v = 0; v <= Math.ceil(max / step) * step + step / 1e6; v += step) ticks.push(Number(v.toPrecision(12)));\n  return ticks;\n}\n\n/** Tick labels in full under 10,000, compact above (10K, 20K). */\nexport function formatTick(v: number, top: number) {\n  if (top >= 10_000) return new Intl.NumberFormat('en', { notation: 'compact' }).format(v);\n  return v.toLocaleString('en');\n}\n\n/** Width of an element, updated as it resizes. 0 until measured on the client. */\nexport function useWidth<T extends HTMLElement>() {\n  const ref = useRef<T>(null);\n  const [width, setWidth] = useState(0);\n  useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry!.contentRect.width)));\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, []);\n  return [ref, width] as const;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/chart.ts"
+    },
+    {
+      "path": "registry/vanguard/charts/chart-frame.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\nimport { CHART_COLORS } from '@/lib/chart';\nimport { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';\n\nexport type ChartView = 'chart' | 'table';\n\n/** Shared chrome for charts: legend (for two or more series) and the chart/table switch. */\nexport function ChartFrame({\n  title,\n  series,\n  view,\n  onViewChange,\n  className,\n  children,\n}: {\n  title: string;\n  series: { name: string }[];\n  view: ChartView;\n  onViewChange: (v: ChartView) => void;\n  className?: string;\n  children: ReactNode;\n}) {\n  return (\n    <figure className={cn('flex min-w-0 flex-col gap-3', className)}>\n      <figcaption className=\"sr-only\">{title}</figcaption>\n      <div className=\"flex flex-wrap items-center gap-x-4 gap-y-2\">\n        {series.length > 1 && (\n          <ul aria-label=\"Legend\" className=\"flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-2\">\n            {series.map((s, i) => (\n              <li key={s.name} className=\"flex items-center gap-1.5\">\n                <span aria-hidden className=\"h-0.5 w-3 rounded-full\" style={{ backgroundColor: CHART_COLORS[i] }} />\n                {s.name}\n              </li>\n            ))}\n          </ul>\n        )}\n        <SegmentedControl\n          aria-label={`${title}: show as`}\n          value={view}\n          onValueChange={(v) => onViewChange(v as ChartView)}\n          className=\"ml-auto p-0.5\"\n        >\n          <SegmentedControlItem value=\"chart\" className=\"h-6 px-2 text-caption\">\n            Chart\n          </SegmentedControlItem>\n          <SegmentedControlItem value=\"table\" className=\"h-6 px-2 text-caption\">\n            Table\n          </SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n      {children}\n    </figure>\n  );\n}\n\n/** The hover/focus readout. Solid, never glass, so it stays legible over the plot. */\nexport function ChartTooltip({ left, width, children }: { left: number; width: number; children: ReactNode }) {\n  const flip = left > width - 176;\n  return (\n    <div\n      aria-hidden\n      className=\"pointer-events-none absolute top-1 z-10 min-w-36 rounded-[0.5rem] bg-surface-3 px-2.5 py-2 text-caption shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_0_0_1px_var(--vg-line-strong),0_8px_24px_-8px_rgb(0_0_0/0.8)]\"\n      style={flip ? { right: width - left + 12 } : { left: left + 12 }}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/charts/chart-frame.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

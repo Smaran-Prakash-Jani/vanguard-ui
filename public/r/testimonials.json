@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials",
+  "title": "Testimonials",
+  "description": "One quote large and the rest beside it. No star ratings.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/avatar.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/testimonials.tsx",
+      "content": "import { cn } from '@/lib/utils';\nimport { Avatar } from '@/components/ui/avatar';\n\nexport interface Testimonial {\n  quote: string;\n  name: string;\n  role: string;\n}\n\n/** One quote large, the rest smaller beside it. Real words from real roles; no star ratings. */\nexport function Testimonials({ items, className }: { items: Testimonial[]; className?: string }) {\n  const [lead, ...rest] = items;\n  if (!lead) return null;\n  return (\n    <section data-slot=\"testimonials\" className={cn('@container', className)}>\n      <div className=\"mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 @4xl:grid-cols-[1.3fr_1fr]\">\n        <figure className=\"flex flex-col gap-6\">\n          <blockquote className=\"text-title-3 font-medium text-balance text-ink @2xl:text-title-2\">“{lead.quote}”</blockquote>\n          <figcaption className=\"flex items-center gap-3\">\n            <Avatar name={lead.name} size=\"lg\" />\n            <span className=\"flex flex-col\">\n              <span className=\"text-small font-medium text-ink\">{lead.name}</span>\n              <span className=\"text-small text-ink-2\">{lead.role}</span>\n            </span>\n          </figcaption>\n        </figure>\n        <div className=\"flex flex-col\">\n          {rest.map((t) => (\n            <figure\n              key={t.name}\n              className=\"flex flex-col gap-3 border-t border-line py-6 first:border-t-0 first:pt-0 @4xl:first:pt-2\"\n            >\n              <blockquote className=\"text-body text-ink\">“{t.quote}”</blockquote>\n              <figcaption className=\"text-small text-ink-2\">\n                <span className=\"text-ink\">{t.name}</span>, {t.role}\n              </figcaption>\n            </figure>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/testimonials.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

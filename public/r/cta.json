@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta",
+  "title": "Call to action",
+  "description": "The closing ask, on its own lit stage.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/backdrop.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/cta.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\nimport { Backdrop, type Lighting } from '@/components/ui/backdrop';\n\nexport interface CTAProps {\n  title: string;\n  description?: string;\n  actions: ReactNode;\n  lighting?: Lighting;\n  className?: string;\n}\n\n/** The closing ask. Brings its own light so the glass reads even on a dark stretch of page. */\nexport function CTA({ title, description, actions, lighting = 'split', className }: CTAProps) {\n  return (\n    <section data-slot=\"cta\" className={cn('mx-auto max-w-6xl px-4 py-20 sm:px-6', className)}>\n      <div className=\"relative isolate overflow-hidden rounded-overlay px-6 py-16 shadow-[inset_0_0_0_1px_var(--vg-line)] sm:px-12\">\n        <Backdrop lighting={lighting} intensity={1.1} />\n        <div className=\"glass mx-auto flex max-w-2xl flex-col items-center gap-5 rounded-overlay px-6 py-10 text-center sm:px-10\">\n          <h2 className=\"text-title-2 font-semibold text-balance text-ink\">{title}</h2>\n          {description && <p className=\"text-body text-ink-2\">{description}</p>}\n          <div className=\"flex flex-wrap justify-center gap-3 pt-1\">{actions}</div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/cta.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

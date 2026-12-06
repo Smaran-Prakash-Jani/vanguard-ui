@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "title": "Menu",
+  "description": "A list of actions behind a button, with checkable items, groups and shortcuts.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/menu.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { Menu as BaseMenu } from '@base-ui/react/menu';\nimport { CheckIcon } from 'lucide-react';\nimport { cn, cnState } from '@/lib/utils';\nimport { groupLabelClass, itemSurface, popupSurface, positionerClass, separatorClass } from '@/lib/surfaces';\n\n/** A list of actions behind a button. Arrow keys move, typing jumps to an item, Escape closes. */\nexport const Menu = BaseMenu.Root;\nexport const MenuTrigger = BaseMenu.Trigger;\nexport const MenuGroup = BaseMenu.Group;\nexport const MenuRadioGroup = BaseMenu.RadioGroup;\n\nexport interface MenuContentProps extends BaseMenu.Popup.Props {\n  side?: BaseMenu.Positioner.Props['side'];\n  align?: BaseMenu.Positioner.Props['align'];\n  sideOffset?: number;\n}\n\nexport function MenuContent({ className, side = 'bottom', align = 'start', sideOffset = 6, ...props }: MenuContentProps) {\n  return (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner className={positionerClass} side={side} align={align} sideOffset={sideOffset}>\n        <BaseMenu.Popup data-slot=\"menu\" className={cnState(cn(popupSurface, 'min-w-48'), className)} {...props} />\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  );\n}\n\nexport interface MenuItemProps extends BaseMenu.Item.Props {\n  /** \"danger\" for destructive actions. Still name the action plainly: \"Delete monitor\". */\n  variant?: 'default' | 'danger';\n}\n\nexport function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {\n  return (\n    <BaseMenu.Item\n      data-slot=\"menu-item\"\n      className={cnState(\n        cn(itemSurface, variant === 'danger' && 'text-bad data-highlighted:bg-bad/14 [&_svg]:text-bad'),\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function MenuCheckboxItem({ className, children, ...props }: BaseMenu.CheckboxItem.Props) {\n  return (\n    <BaseMenu.CheckboxItem className={cnState(cn(itemSurface, 'pr-8'), className)} {...props}>\n      {children}\n      <BaseMenu.CheckboxItemIndicator className=\"absolute right-2.5 flex\">\n        <CheckIcon className=\"text-gel!\" />\n      </BaseMenu.CheckboxItemIndicator>\n    </BaseMenu.CheckboxItem>\n  );\n}\n\nexport function MenuRadioItem({ className, children, ...props }: BaseMenu.RadioItem.Props) {\n  return (\n    <BaseMenu.RadioItem className={cnState(cn(itemSurface, 'pr-8'), className)} {...props}>\n      {children}\n      <BaseMenu.RadioItemIndicator className=\"absolute right-3 flex\">\n        <span className=\"size-1.5 rounded-full bg-gel\" />\n      </BaseMenu.RadioItemIndicator>\n    </BaseMenu.RadioItem>\n  );\n}\n\nexport function MenuGroupLabel({ className, ...props }: BaseMenu.GroupLabel.Props) {\n  return <BaseMenu.GroupLabel className={cnState(groupLabelClass, className)} {...props} />;\n}\n\nexport function MenuSeparator({ className, ...props }: BaseMenu.Separator.Props) {\n  return <BaseMenu.Separator className={cnState(separatorClass, className)} {...props} />;\n}\n\n/** A keyboard shortcut shown at the end of an item. Decorative: the shortcut must also work. */\nexport function MenuShortcut({ className, ...props }: ComponentProps<'span'>) {\n  return <span aria-hidden className={cn('ml-auto pl-4 text-caption text-ink-2', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/menu.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

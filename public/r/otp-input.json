@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "title": "OTP input",
+  "description": "A one-time code, one box per character. Pasting fills every box.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/otp-input.tsx",
+      "content": "import { OTPField } from '@base-ui/react/otp-field';\nimport { cnState } from '@/lib/utils';\n\nexport interface OTPInputProps extends Omit<OTPField.Root.Props, 'length'> {\n  /** Number of characters. Six by default. */\n  length?: number;\n  /** Put a gap after this many characters, e.g. 3 for \"123 456\". */\n  groupAfter?: number;\n}\n\n/** A one-time code input: one box per character, paste fills them all. Label it with aria-labelledby or a <label htmlFor>. */\nexport function OTPInput({ length = 6, groupAfter, className, ...props }: OTPInputProps) {\n  return (\n    <OTPField.Root data-slot=\"otp-input\" length={length} className={cnState('flex items-center gap-2', className)} {...props}>\n      {Array.from({ length }, (_, i) => (\n        <span key={i} className=\"contents\">\n          {groupAfter && i === groupAfter && <OTPField.Separator className=\"mx-1 h-px w-3 bg-line-strong\" />}\n          <OTPField.Input\n            aria-label={i === 0 ? undefined : `Character ${i + 1} of ${length}`}\n            className={[\n              'well readout size-11 rounded-control text-center text-title-3 font-medium text-ink caret-gel outline-none',\n              'transition-shadow duration-(--vg-dur-press)',\n              'focus:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.6),inset_0_0_0_1px_var(--vg-gel),0_0_0_3px_var(--vg-gel-soft)]',\n              'data-invalid:shadow-[inset_0_0_0_1px_var(--vg-bad)]',\n            ].join(' ')}\n          />\n        </span>\n      ))}\n    </OTPField.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/otp-input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

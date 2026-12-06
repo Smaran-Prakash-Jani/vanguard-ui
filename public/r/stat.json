@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "title": "Stat",
+  "description": "A headline number with its label and change. The change always has an arrow and words.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/stat.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react';\nimport { ArrowDownRightIcon, ArrowUpRightIcon } from 'lucide-react';\nimport { cn } from '@/lib/utils';\n\nexport interface StatProps extends Omit<ComponentProps<'div'>, 'children'> {\n  label: string;\n  value: ReactNode;\n  /** The change, e.g. \"12%\". `good` decides the colour, `direction` the arrow; they are not always the same. */\n  delta?: { value: string; direction: 'up' | 'down'; good: boolean; label?: string };\n  /** A sparkline or other small figure under the number. */\n  children?: ReactNode;\n}\n\n/** A headline number with its label and change. The change always carries an arrow and words, not just colour. */\nexport function Stat({ label, value, delta, children, className, ...props }: StatProps) {\n  const Arrow = delta?.direction === 'down' ? ArrowDownRightIcon : ArrowUpRightIcon;\n  return (\n    <div data-slot=\"stat\" className={cn('flex min-w-0 flex-col gap-1', className)} {...props}>\n      <span className=\"text-small text-ink-2\">{label}</span>\n      <span className=\"readout text-title-2 font-semibold text-ink\">{value}</span>\n      {delta && (\n        <span className={cn('flex items-center gap-1 text-caption', delta.good ? 'text-good' : 'text-bad')}>\n          <Arrow aria-hidden className=\"size-3.5\" />\n          <span className=\"readout\">{delta.value}</span>\n          <span className=\"text-ink-2\">{delta.label ?? (delta.direction === 'up' ? 'higher' : 'lower')}</span>\n        </span>\n      )}\n      {children && <div className=\"mt-2\">{children}</div>}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/stat.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "A photo of a person, with their initials while it loads or if it fails.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/avatar.tsx",
+      "content": "import { Avatar as BaseAvatar } from '@base-ui/react/avatar';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn, cnState } from '@/lib/utils';\n\nconst avatarVariants = cva(\n  'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-3 font-medium text-ink-2 shadow-[inset_0_0_0_1px_var(--vg-line)] select-none',\n  {\n    variants: { size: { sm: 'size-6 text-[0.625rem]', md: 'size-8 text-caption', lg: 'size-11 text-small' } },\n    defaultVariants: { size: 'md' },\n  },\n);\n\nexport interface AvatarProps extends BaseAvatar.Root.Props, VariantProps<typeof avatarVariants> {\n  src?: string;\n  /** The person's name. Used as alt text and for the initials fallback. */\n  name: string;\n}\n\nfunction initials(name: string) {\n  return name\n    .split(/\\s+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((p) => p[0]!.toUpperCase())\n    .join('');\n}\n\n/** A photo with an initials fallback while it loads or if it fails. */\nexport function Avatar({ src, name, size, className, ...props }: AvatarProps) {\n  return (\n    <BaseAvatar.Root data-slot=\"avatar\" className={cnState(avatarVariants({ size }), className)} {...props}>\n      {src && <BaseAvatar.Image src={src} alt={name} className=\"size-full object-cover\" />}\n      <BaseAvatar.Fallback role=\"img\" aria-label={name}>\n        <span aria-hidden>{initials(name)}</span>\n      </BaseAvatar.Fallback>\n    </BaseAvatar.Root>\n  );\n}\n\n/** Overlapping avatars, e.g. a team. */\nexport function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"avatar-group\" className={cn('flex -space-x-2 *:ring-2 *:ring-canvas', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/avatar.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

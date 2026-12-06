@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "How far along a task is. Pass null while the total is unknown.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/progress.tsx",
+      "content": "import { Progress as BaseProgress } from '@base-ui/react/progress';\nimport { cnState } from '@/lib/utils';\n\nexport interface ProgressProps extends BaseProgress.Root.Props {\n  /** Visible label. Without one, pass aria-label. */\n  label?: string;\n  /** Show the formatted value next to the label. */\n  showValue?: boolean;\n}\n\n/** How far along a task is. Pass `value={null}` while the total is unknown. */\nexport function Progress({ label, showValue = true, className, ...props }: ProgressProps) {\n  return (\n    <BaseProgress.Root data-slot=\"progress\" className={cnState('flex w-full flex-col gap-2', className)} {...props}>\n      {(label || showValue) && (\n        <div className=\"flex items-baseline justify-between gap-4 text-small\">\n          {label && <BaseProgress.Label className=\"text-ink\">{label}</BaseProgress.Label>}\n          {showValue && <BaseProgress.Value className=\"readout ml-auto text-ink-2\" />}\n        </div>\n      )}\n      <BaseProgress.Track className=\"well h-1.5 w-full overflow-hidden rounded-full\">\n        <BaseProgress.Indicator\n          className={[\n            'block h-full rounded-full bg-gel transition-[width] duration-500 ease-vg-out',\n            'data-indeterminate:w-1/3 data-indeterminate:animate-[vg-indeterminate_1.4s_ease-in-out_infinite]',\n          ].join(' ')}\n        />\n      </BaseProgress.Track>\n    </BaseProgress.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/progress.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

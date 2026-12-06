@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "A setting that takes effect immediately, like turning alerts on.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/switch.tsx",
+      "content": "import { Switch as BaseSwitch } from '@base-ui/react/switch';\nimport { cn, cnState } from '@/lib/utils';\n\n/** An on/off switch. Wrap it in a <label> with its text, or render it as a native button with a sibling label. */\nexport function Switch({ className, ...props }: BaseSwitch.Root.Props) {\n  return (\n    <BaseSwitch.Root\n      data-slot=\"switch\"\n      className={cnState(\n        [\n          'bg-surface-1 shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.6),inset_0_0_0_1px_var(--vg-line-control)] relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full p-0.5',\n          'transition-[background-color,box-shadow] duration-(--vg-dur-pop) ease-vg-out focus-ring',\n          'data-checked:bg-gel data-checked:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_0_14px_-2px_var(--vg-gel-soft)]',\n          'data-disabled:cursor-not-allowed data-disabled:opacity-45',\n        ],\n        className,\n      )}\n      {...props}\n    >\n      <BaseSwitch.Thumb\n        className={cn(\n          'block size-4 rounded-full bg-ink-2 shadow-[0_1px_2px_rgb(0_0_0/0.5)]',\n          'transition-[translate,background-color] duration-(--vg-dur-pop) ease-vg-out',\n          'data-checked:translate-x-4 data-checked:bg-gel-ink',\n        )}\n      />\n    </BaseSwitch.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/switch.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

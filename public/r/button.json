@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Primary, secondary, ghost and danger buttons in three sizes, plus IconButton for icon-only actions.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/button.tsx",
+      "content": "import { Button as BaseButton } from '@base-ui/react/button';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cnState } from '@/lib/utils';\n\nexport const buttonVariants = cva(\n  [\n    'relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium',\n    'transition-[background-color,color,box-shadow,translate] duration-(--vg-dur-press) ease-vg-out',\n    'focus-ring active:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-45',\n    '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',\n  ],\n  {\n    variants: {\n      variant: {\n        /* Lit from within: the one bright thing on a dark screen. */\n        primary:\n          'bg-ink text-canvas shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_rgb(255_255_255/0.12),0_10px_28px_-14px_rgb(255_255_255/0.45)] hover:bg-white',\n        secondary:\n          'bg-surface-2 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.07),inset_0_0_0_1px_var(--vg-line)] hover:bg-surface-3 data-popup-open:bg-surface-3',\n        ghost: 'text-ink-2 hover:bg-white/6 hover:text-ink data-popup-open:bg-white/6 data-popup-open:text-ink',\n        danger: 'bg-bad/12 text-bad shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--vg-bad)_28%,transparent)] hover:bg-bad/20',\n      },\n      size: {\n        sm: 'h-8 px-3 text-small',\n        md: 'h-9 px-4 text-small',\n        lg: 'h-11 px-5 text-body',\n        'icon-sm': 'size-8',\n        icon: 'size-9',\n        'icon-lg': 'size-11',\n      },\n    },\n    defaultVariants: { variant: 'secondary', size: 'md' },\n  },\n);\n\nexport interface ButtonProps extends BaseButton.Props, VariantProps<typeof buttonVariants> {}\n\n/** A button. Render it as a link with `render={<a href=\"…\" />}` and `nativeButton={false}`. */\nexport function Button({ variant, size, className, ...props }: ButtonProps) {\n  return <BaseButton data-slot=\"button\" className={cnState(buttonVariants({ variant, size }), className)} {...props} />;\n}\n\nexport interface IconButtonProps extends Omit<ButtonProps, 'size'> {\n  size?: 'sm' | 'md' | 'lg';\n  /** Icon-only buttons have no visible text, so the label is required. */\n  'aria-label': string;\n}\n\n/** A square button holding only an icon. */\nexport function IconButton({ size = 'md', variant = 'ghost', ...props }: IconButtonProps) {\n  const iconSize = ({ sm: 'icon-sm', md: 'icon', lg: 'icon-lg' } as const)[size];\n  return <Button size={iconSize} variant={variant} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

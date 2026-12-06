@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline",
+  "title": "Sparkline",
+  "description": "A trend in a few pixels, for stat tiles. The number beside it is the reading.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/charts/sparkline.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface SparklineProps extends Omit<ComponentProps<'svg'>, 'children'> {\n  className?: string;\n  data: number[];\n  /** Describe the trend for screen readers, e.g. \"Response time, last 24 hours, steady around 140 ms\". */\n  label: string;\n  /** One of the chart colours. */\n  color?: string;\n}\n\n/** A trend in a few pixels, for stat tiles. No axes and no hover: the number beside it is the reading. */\nexport function Sparkline({ data, label, color = 'var(--vg-chart-1)', className, ...props }: SparklineProps) {\n  const id = `spark-${label.replace(/[^a-z0-9]/gi, '').slice(0, 24)}`;\n  const min = Math.min(...data);\n  const max = Math.max(...data);\n  const span = max - min || 1;\n  const pts = data.map((v, i) => [(i / Math.max(1, data.length - 1)) * 100, 30 - ((v - min) / span) * 26] as const);\n  const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`).join('');\n  const last = pts[pts.length - 1];\n  return (\n    <span role=\"img\" aria-label={label} className={cn('relative block h-8 w-full', className)}>\n      <svg\n        aria-hidden\n        viewBox=\"0 0 100 32\"\n        preserveAspectRatio=\"none\"\n        className=\"absolute inset-0 size-full overflow-visible\"\n        {...props}\n      >\n        <defs>\n          <linearGradient id={id} x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\">\n            <stop offset=\"0\" stopColor={color} stopOpacity=\"0.28\" />\n            <stop offset=\"1\" stopColor={color} stopOpacity=\"0\" />\n          </linearGradient>\n        </defs>\n        <path d={`${line}L100,32L0,32Z`} fill={`url(#${id})`} />\n        <path\n          d={line}\n          fill=\"none\"\n          stroke={color}\n          strokeWidth=\"2\"\n          strokeLinejoin=\"round\"\n          strokeLinecap=\"round\"\n          vectorEffect=\"non-scaling-stroke\"\n        />\n      </svg>\n      {last && (\n        <span\n          aria-hidden\n          className=\"absolute size-2 -translate-1/2 rounded-full ring-2 ring-surface-2\"\n          style={{ left: `${last[0]}%`, top: `${(last[1] / 32) * 100}%`, backgroundColor: color }}\n        />\n      )}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/charts/sparkline.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

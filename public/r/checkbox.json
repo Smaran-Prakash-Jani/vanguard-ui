@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "On or off, or partly on for a group. Checked boxes fill with gel.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/checkbox.tsx",
+      "content": "import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';\nimport { CheckIcon, MinusIcon } from 'lucide-react';\nimport { cnState } from '@/lib/utils';\n\n/** A checkbox. Wrap it in a <label> with its text. Supports `indeterminate` for \"some selected\". */\nexport function Checkbox({ className, ...props }: BaseCheckbox.Root.Props) {\n  return (\n    <BaseCheckbox.Root\n      data-slot=\"checkbox\"\n      className={cnState(\n        [\n          'bg-surface-1 shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.6),inset_0_0_0_1px_var(--vg-line-control)] inline-flex size-4.5 shrink-0 cursor-pointer items-center justify-center rounded-[0.3125rem]',\n          'transition-[background-color,box-shadow] duration-(--vg-dur-press) ease-vg-out focus-ring',\n          'data-checked:bg-gel data-checked:shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] data-indeterminate:bg-gel',\n          'data-invalid:shadow-[inset_0_0_0_1px_var(--vg-bad)] data-disabled:cursor-not-allowed data-disabled:opacity-45',\n        ],\n        className,\n      )}\n      {...props}\n    >\n      <BaseCheckbox.Indicator className=\"flex text-gel-ink data-unchecked:hidden\">\n        <CheckIcon className=\"size-3.5 in-data-indeterminate:hidden\" strokeWidth={3} />\n        <MinusIcon className=\"hidden size-3.5 in-data-indeterminate:block\" strokeWidth={3} />\n      </BaseCheckbox.Indicator>\n    </BaseCheckbox.Root>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/checkbox.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

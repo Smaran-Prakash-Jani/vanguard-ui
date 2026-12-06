@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-shell",
+  "title": "App shell",
+  "description": "The frame of an app: rim light, glass sidebar, content. On phones the sidebar becomes a sheet.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/backdrop.json",
+    "https://vanguard-os-ui.vercel.app/r/button.json",
+    "https://vanguard-os-ui.vercel.app/r/sheet.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/app-shell.tsx",
+      "content": "'use client';\n\nimport { useState, type ReactNode } from 'react';\nimport { MenuIcon } from 'lucide-react';\nimport { cn } from '@/lib/utils';\nimport { Backdrop } from '@/components/ui/backdrop';\nimport { IconButton } from '@/components/ui/button';\nimport { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';\n\nexport interface AppShellProps {\n  /** Sidebar contents (SidebarHeader, SidebarSection…). Rendered in a glass column, or a sheet on small screens. */\n  sidebar: ReactNode;\n  /** The bar above the content: page title, search, actions. */\n  header?: ReactNode;\n  /** Shown in the small-screen top bar next to the menu button. */\n  brand?: ReactNode;\n  children: ReactNode;\n  /** Fill a parent element instead of the window, e.g. inside a preview frame. Renders no <main>, since the page has one. */\n  contained?: boolean;\n  className?: string;\n}\n\n/** The frame of an app: rim-lit backdrop, glass sidebar, content. On phones the sidebar becomes a sheet. */\nexport function AppShell({ sidebar, header, brand, children, contained = false, className }: AppShellProps) {\n  const [open, setOpen] = useState(false);\n  return (\n    <div\n      data-slot=\"app-shell\"\n      className={cn('relative isolate flex gap-3 p-3', contained ? 'h-full overflow-hidden' : 'min-h-dvh', className)}\n    >\n      <Backdrop lighting=\"rim\" fixed={!contained} intensity={0.9} />\n      <aside\n        className={cn(\n          'glass hidden w-60 shrink-0 flex-col gap-6 overflow-y-auto rounded-overlay p-3 text-small lg:flex',\n          contained ? 'h-full' : 'sticky top-3 h-[calc(100dvh-1.5rem)]',\n        )}\n      >\n        {sidebar}\n      </aside>\n      <div className=\"flex min-w-0 flex-1 flex-col gap-3\">\n        <header className=\"flex flex-col gap-3\">\n          <div className=\"flex items-center gap-2 lg:hidden\">\n            <IconButton aria-label=\"Open navigation\" variant=\"secondary\" onClick={() => setOpen(true)}>\n              <MenuIcon />\n            </IconButton>\n            {brand}\n          </div>\n          {header}\n        </header>\n        {contained ? (\n          <div className=\"flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto\">{children}</div>\n        ) : (\n          <main className=\"flex min-w-0 flex-1 flex-col gap-3\">{children}</main>\n        )}\n      </div>\n      <Sheet side=\"left\" open={open} onOpenChange={setOpen}>\n        <SheetContent\n          side=\"left\"\n          className=\"text-small\"\n          onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}\n        >\n          <SheetTitle className=\"sr-only\">Navigation</SheetTitle>\n          <div className=\"flex flex-1 flex-col gap-6\">{sidebar}</div>\n        </SheetContent>\n      </Sheet>\n    </div>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/app-shell.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

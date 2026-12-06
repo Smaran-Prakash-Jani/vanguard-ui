@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "A floating glass panel anchored to a button, for small forms and details.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/surfaces.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/popover.tsx",
+      "content": "import { Popover as BasePopover } from '@base-ui/react/popover';\nimport { cn, cnState } from '@/lib/utils';\nimport { popupSurface, positionerClass } from '@/lib/surfaces';\n\n/** A floating panel anchored to a trigger, for small forms and details. Escape and outside clicks close it. */\nexport const Popover = BasePopover.Root;\nexport const PopoverTrigger = BasePopover.Trigger;\nexport const PopoverClose = BasePopover.Close;\n\nexport interface PopoverContentProps extends BasePopover.Popup.Props {\n  side?: BasePopover.Positioner.Props['side'];\n  align?: BasePopover.Positioner.Props['align'];\n  sideOffset?: number;\n}\n\nexport function PopoverContent({ className, side = 'bottom', align = 'center', sideOffset = 8, ...props }: PopoverContentProps) {\n  return (\n    <BasePopover.Portal>\n      <BasePopover.Positioner className={positionerClass} side={side} align={align} sideOffset={sideOffset}>\n        <BasePopover.Popup\n          data-slot=\"popover\"\n          className={cnState(cn(popupSurface, 'flex w-72 flex-col gap-3 p-4'), className)}\n          {...props}\n        />\n      </BasePopover.Positioner>\n    </BasePopover.Portal>\n  );\n}\n\nexport function PopoverTitle({ className, ...props }: BasePopover.Title.Props) {\n  return <BasePopover.Title className={cnState('text-small font-semibold text-ink', className)} {...props} />;\n}\n\nexport function PopoverDescription({ className, ...props }: BasePopover.Description.Props) {\n  return <BasePopover.Description className={cnState('text-small text-ink-2', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/popover.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

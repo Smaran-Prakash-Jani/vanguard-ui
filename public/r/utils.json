@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "title": "Utilities",
+  "description": "cn() with Vanguard-aware class merging, and cnState() for Base UI class functions.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/vanguard/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { extendTailwindMerge } from 'tailwind-merge';\n\n// Vanguard's type sizes and radii have their own names. Without this, tailwind-merge would read\n// `text-small` as a colour and drop it when `text-ink-2` comes after it.\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      text: ['caption', 'small', 'body', 'lead', 'title-3', 'title-2', 'title-1', 'display'],\n      radius: ['control', 'panel', 'overlay'],\n    },\n  },\n});\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype StateClassName<S> = string | ((state: S) => string | undefined) | undefined;\n\n/**\n * Merges base classes with a Base UI `className`, which may be a string or a function of the\n * component's state. Keeps the function form working instead of flattening it.\n */\nexport function cnState<S>(base: ClassValue, className: StateClassName<S>) {\n  if (typeof className === 'function') return (state: S) => cn(base, className(state));\n  return cn(base, className);\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer",
+  "title": "Footer",
+  "description": "Brand, link columns and the small print.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/footer.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface FooterColumn {\n  title: string;\n  links: { label: string; href: string }[];\n}\n\n/** Site footer: brand and a line about it, link columns, and the small print. */\nexport function Footer({\n  brand,\n  blurb,\n  columns,\n  note,\n  className,\n}: {\n  brand: ReactNode;\n  blurb?: string;\n  columns: FooterColumn[];\n  note?: ReactNode;\n  className?: string;\n}) {\n  return (\n    <footer data-slot=\"footer\" className={cn('@container border-t border-line', className)}>\n      <div className=\"mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 py-14 sm:px-6 @3xl:grid-cols-[1.4fr_repeat(3,1fr)]\">\n        <div className=\"col-span-2 flex max-w-xs flex-col gap-3 @3xl:col-span-1\">\n          {brand}\n          {blurb && <p className=\"text-small text-ink-2\">{blurb}</p>}\n        </div>\n        {columns.map((c) => (\n          <nav key={c.title} aria-label={c.title} className=\"flex flex-col gap-3 text-small\">\n            <h2 className=\"font-medium text-ink\">{c.title}</h2>\n            {c.links.map((l) => (\n              <a\n                key={l.label}\n                href={l.href}\n                className=\"w-fit rounded-[0.25rem] text-ink-2 transition-colors hover:text-ink focus-ring\"\n              >\n                {l.label}\n              </a>\n            ))}\n          </nav>\n        ))}\n      </div>\n      {note && <div className=\"mx-auto max-w-6xl border-t border-line px-4 py-6 text-caption text-ink-3 sm:px-6\">{note}</div>}\n    </footer>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/footer.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

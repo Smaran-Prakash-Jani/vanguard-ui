@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "A short status or label. Status tones always come with a word.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/badge.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nexport const badgeVariants = cva(\n  'inline-flex h-6 w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 text-caption font-medium whitespace-nowrap [&_svg]:size-3.5',\n  {\n    variants: {\n      tone: {\n        neutral: 'bg-surface-3 text-ink-2',\n        gel: 'bg-gel-soft text-gel',\n        good: 'bg-good/12 text-good',\n        warn: 'bg-warn/12 text-warn',\n        bad: 'bg-bad/12 text-bad',\n      },\n    },\n    defaultVariants: { tone: 'neutral' },\n  },\n);\n\nexport interface BadgeProps extends ComponentProps<'span'>, VariantProps<typeof badgeVariants> {\n  /** A small dot before the text, for live status. Status tones still need a word, never the colour alone. */\n  dot?: boolean;\n}\n\nexport function Badge({ tone, dot, className, children, ...props }: BadgeProps) {\n  return (\n    <span data-slot=\"badge\" className={cn(badgeVariants({ tone }), className)} {...props}>\n      {dot && <span aria-hidden className=\"size-1.5 rounded-full bg-current\" />}\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/badge.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

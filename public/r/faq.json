@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq",
+  "title": "FAQ",
+  "description": "Questions people ask before buying, answered plainly in an accordion.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/accordion.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/blocks/faq.tsx",
+      "content": "import { cn } from '@/lib/utils';\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';\n\nexport interface Question {\n  question: string;\n  answer: string;\n}\n\n/** Questions people ask before buying, answered plainly. */\nexport function FAQ({ title = 'Questions', items, className }: { title?: string; items: Question[]; className?: string }) {\n  return (\n    <section data-slot=\"faq\" className={cn('@container', className)}>\n      <div className=\"mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 @3xl:grid-cols-[1fr_2fr]\">\n        <h2 className=\"text-title-2 font-semibold text-ink\">{title}</h2>\n        <Accordion>\n          {items.map((q) => (\n            <AccordionItem key={q.question} value={q.question}>\n              <AccordionTrigger>{q.question}</AccordionTrigger>\n              <AccordionContent>{q.answer}</AccordionContent>\n            </AccordionItem>\n          ))}\n        </Accordion>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/faq.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

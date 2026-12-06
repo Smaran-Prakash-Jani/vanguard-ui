@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumbs",
+  "title": "Breadcrumbs",
+  "description": "Where this page sits. The last crumb is the current page and is not a link.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/breadcrumbs.tsx",
+      "content": "'use client';\n\nimport type { ComponentProps } from 'react';\nimport { useRender } from '@base-ui/react/use-render';\nimport { mergeProps } from '@base-ui/react/merge-props';\nimport { ChevronRightIcon } from 'lucide-react';\nimport { cn } from '@/lib/utils';\n\n/** Where this page sits. The last crumb is the current page and is not a link. */\nexport function Breadcrumbs({ className, children, ...props }: ComponentProps<'nav'>) {\n  return (\n    <nav aria-label=\"Breadcrumb\" data-slot=\"breadcrumbs\" {...props}>\n      <ol className={cn('flex flex-wrap items-center gap-1.5 text-small text-ink-2', className)}>{children}</ol>\n    </nav>\n  );\n}\n\nexport function BreadcrumbItem({ className, ...props }: ComponentProps<'li'>) {\n  return <li className={cn('inline-flex items-center gap-1.5', className)} {...props} />;\n}\n\nexport function BreadcrumbLink({ render, className, ...props }: useRender.ComponentProps<'a'>) {\n  return useRender({\n    defaultTagName: 'a',\n    render,\n    props: mergeProps<'a'>({ className: cn('rounded-[0.25rem] transition-colors hover:text-ink focus-ring', className) }, props),\n  });\n}\n\nexport function BreadcrumbPage({ className, ...props }: ComponentProps<'span'>) {\n  return <span aria-current=\"page\" className={cn('text-ink', className)} {...props} />;\n}\n\nexport function BreadcrumbSeparator({ className, ...props }: ComponentProps<'li'>) {\n  return (\n    <li role=\"presentation\" aria-hidden className={cn('text-ink-3 [&_svg]:size-3.5', className)} {...props}>\n      <ChevronRightIcon />\n    </li>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/breadcrumbs.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

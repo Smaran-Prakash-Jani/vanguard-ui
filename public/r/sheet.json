@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "A panel that slides in from an edge: details, filters, mobile navigation. Swipe it away on touch.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/button.json",
+    "https://vanguard-os-ui.vercel.app/r/dialog.json",
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/sheet.tsx",
+      "content": "import type { ComponentProps } from 'react';\nimport { Drawer } from '@base-ui/react/drawer';\nimport { XIcon } from 'lucide-react';\nimport { cn, cnState } from '@/lib/utils';\nimport { Button } from '@/components/ui/button';\nimport { overlayBackdropClass } from '@/components/ui/dialog';\n\ntype Side = 'right' | 'left' | 'bottom';\nconst SWIPE: Record<Side, 'right' | 'left' | 'down'> = { right: 'right', left: 'left', bottom: 'down' };\n\nexport interface SheetProps extends Omit<Drawer.Root.Props, 'swipeDirection'> {\n  /** Which edge the sheet slides in from. Swiping toward that edge closes it. */\n  side?: Side;\n}\n\n/** A panel that slides in from an edge: details, filters, mobile navigation. */\nexport function Sheet({ side = 'right', ...props }: SheetProps) {\n  return <Drawer.Root swipeDirection={SWIPE[side]} {...props} />;\n}\n\nexport const SheetTrigger = Drawer.Trigger;\nexport const SheetClose = Drawer.Close;\n\nconst POSITION: Record<Side, string> = {\n  right: cn(\n    'inset-y-2 right-2 h-[calc(100dvh-1rem)] w-[min(26rem,calc(100vw-1rem))]',\n    '[transform:translateX(var(--drawer-swipe-movement-x))]',\n    'data-starting-style:[transform:translateX(calc(100%+1rem))] data-ending-style:[transform:translateX(calc(100%+1rem))]',\n  ),\n  left: cn(\n    'inset-y-2 left-2 h-[calc(100dvh-1rem)] w-[min(20rem,calc(100vw-1rem))]',\n    '[transform:translateX(var(--drawer-swipe-movement-x))]',\n    'data-starting-style:[transform:translateX(calc(-100%-1rem))] data-ending-style:[transform:translateX(calc(-100%-1rem))]',\n  ),\n  bottom: cn(\n    'inset-x-2 bottom-2 max-h-[85dvh]',\n    '[transform:translateY(var(--drawer-swipe-movement-y))]',\n    'data-starting-style:[transform:translateY(calc(100%+1rem))] data-ending-style:[transform:translateY(calc(100%+1rem))]',\n  ),\n};\n\nexport interface SheetContentProps extends Drawer.Popup.Props {\n  side?: Side;\n  showClose?: boolean;\n}\n\nexport function SheetContent({ side = 'right', showClose = true, className, children, ...props }: SheetContentProps) {\n  return (\n    <Drawer.Portal>\n      <Drawer.Backdrop className={overlayBackdropClass} />\n      <Drawer.Viewport className=\"fixed inset-0 z-(--vg-z-overlay)\">\n        <Drawer.Popup\n          data-slot=\"sheet\"\n          className={cnState(\n            cn(\n              'glass glass-3 fixed flex flex-col overflow-y-auto overscroll-contain rounded-overlay text-ink outline-none',\n              'transition-transform duration-(--vg-dur-frost) ease-vg-out data-swiping:duration-0 data-swiping:select-none',\n              POSITION[side],\n            ),\n            className,\n          )}\n          {...props}\n        >\n          <Drawer.Content className=\"flex flex-1 flex-col gap-6 p-6\">{children}</Drawer.Content>\n          {showClose && (\n            <Drawer.Close\n              aria-label=\"Close\"\n              render={<Button variant=\"ghost\" size=\"icon-sm\" className=\"absolute top-4 right-4\" />}\n            >\n              <XIcon />\n            </Drawer.Close>\n          )}\n        </Drawer.Popup>\n      </Drawer.Viewport>\n    </Drawer.Portal>\n  );\n}\n\nexport function SheetHeader({ className, ...props }: ComponentProps<'div'>) {\n  return <div className={cn('flex flex-col gap-1.5 pr-10', className)} {...props} />;\n}\n\nexport function SheetTitle({ className, ...props }: Drawer.Title.Props) {\n  return <Drawer.Title className={cnState('text-title-3 font-semibold text-ink', className)} {...props} />;\n}\n\nexport function SheetDescription({ className, ...props }: Drawer.Description.Props) {\n  return <Drawer.Description className={cnState('text-small text-ink-2', className)} {...props} />;\n}\n\nexport function SheetFooter({ className, ...props }: ComponentProps<'div'>) {\n  return <div className={cn('mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/sheet.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "title": "Segmented control",
+  "description": "Pick one of a few options that change a view, like a time range. Exactly one is always selected.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "https://vanguard-os-ui.vercel.app/r/utils.json",
+    "https://vanguard-os-ui.vercel.app/r/vanguard-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vanguard/ui/segmented-control.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\nimport { ToggleGroup } from '@base-ui/react/toggle-group';\nimport { Toggle } from '@base-ui/react/toggle';\nimport { cn, cnState } from '@/lib/utils';\n\nexport interface SegmentedControlProps extends Omit<ToggleGroup.Props, 'value' | 'defaultValue' | 'onValueChange' | 'multiple'> {\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  /** Names the group for screen readers, e.g. \"Time range\". */\n  'aria-label': string;\n}\n\n/** Pick one of a few options. Always has exactly one selected; pressing the selected one does nothing. */\nexport function SegmentedControl({ value, defaultValue, onValueChange, className, ...props }: SegmentedControlProps) {\n  const [inner, setInner] = useState(defaultValue ?? '');\n  const current = value ?? inner;\n  return (\n    <ToggleGroup\n      data-slot=\"segmented-control\"\n      value={[current]}\n      onValueChange={(next) => {\n        const picked = next[0];\n        if (!picked) return; // keep one option selected\n        if (value === undefined) setInner(picked);\n        onValueChange?.(picked);\n      }}\n      className={cnState('well inline-flex w-fit items-center gap-0.5 rounded-control p-1', className)}\n      {...props}\n    />\n  );\n}\n\nexport function SegmentedControlItem({ className, ...props }: Toggle.Props) {\n  return (\n    <Toggle\n      data-slot=\"segmented-control-item\"\n      className={cnState(\n        cn(\n          'inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[0.3125rem] px-3 text-small font-medium whitespace-nowrap text-ink-2',\n          'transition-[background-color,color,box-shadow] duration-(--vg-dur-press) hover:text-ink focus-ring',\n          'data-pressed:bg-surface-4 data-pressed:text-ink data-pressed:shadow-[inset_0_1px_0_rgb(255_255_255/0.1)]',\n          'data-disabled:pointer-events-none data-disabled:opacity-45 [&_svg]:size-4',\n        ),\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/segmented-control.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
