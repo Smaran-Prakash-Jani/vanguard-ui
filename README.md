@@ -108,4 +108,4 @@ Built with Next.js 16, React 19, Tailwind CSS 4 and Base UI.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+All rights reserved. See [LICENSE](LICENSE).
