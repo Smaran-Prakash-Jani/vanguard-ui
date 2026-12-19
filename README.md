@@ -2,45 +2,12 @@
 
 A matte-black, frosted-glass design system for startup landing pages and minimal SaaS apps:
 52 accessible React components, charts and page blocks, a docs site, and three templates built only
-from the kit. You don't install a package. Each piece is copied into your app with one command, so
-you own the code.
+from the kit. Every piece is shown live on the site with its props and full source. The code is all
+rights reserved: it's there to see, not to copy.
 
 **Live:** https://vanguard-os-ui.vercel.app
 
 Formerly named Vanguard OS. That name now belongs to [Vanguard OS](https://github.com/Smaran-Prakash-Jani/vanguard-os), a Linux distribution.
-
-## Install
-
-Vanguard UI is a [shadcn registry](https://ui.shadcn.com/docs/registry). Start from a Next.js app with
-Tailwind CSS v4:
-
-```bash
-npx create-next-app@latest my-app --tailwind --app
-cd my-app
-npx shadcn@latest init
-```
-
-Add the theme (tokens, glass utilities, grain, type scale), then any components you need:
-
-```bash
-npx shadcn@latest add https://vanguard-os-ui.vercel.app/r/vanguard-theme.json
-npx shadcn@latest add https://vanguard-os-ui.vercel.app/r/button.json https://vanguard-os-ui.vercel.app/r/dialog.json
-```
-
-Each component brings its own dependencies (Base UI, lucide-react, class-variance-authority) and any
-other Vanguard pieces it uses.
-
-### Type
-
-Apple devices get SF Pro, the system font, through `-apple-system`. Everywhere else the theme falls
-back to Inter. SF Pro's licence doesn't allow hosting it on the web, so the kit never ships the font
-files. Load Inter with `next/font` and expose it as `--font-vanguard`:
-
-```tsx
-import { Inter } from 'next/font/google';
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-vanguard' });
-```
 
 ## The ideas
 
@@ -87,8 +54,8 @@ deterministic data. Nothing is sent anywhere.
 
 ```bash
 npm install
-npm run dev        # builds the registry, then starts Next.js on :3000
-npm run build      # builds the registry, then the site
+npm run dev        # lists the kit files, then starts Next.js on :3000
+npm run build      # lists the kit files, then builds the site
 ```
 
 Node 22.6 or newer is required (the registry script reads TypeScript directly).
@@ -96,13 +63,11 @@ Node 22.6 or newer is required (the registry script reads TypeScript directly).
 | Path | What it is |
 | --- | --- |
 | `registry/vanguard/` | The kit itself, the single source of truth. The docs and templates import these files. |
-| `scripts/build-registry.mjs` | Writes `registry.json` and `public/r/*.json` with the shadcn CLI. |
+| `scripts/build-registry.mjs` | Writes `registry.json`, the list of kit files the docs pages show. |
 | `scripts/build-code.mjs` | Highlights every source file for the docs with Shiki. |
 | `src/content/components.ts` | Names, descriptions, props and accessibility notes for each docs page. |
 | `src/demos/` | The live example on each component page. |
 | `src/app/templates/` | The three Nightjar templates. |
-
-Set `REGISTRY_URL` to build the registry for another host.
 
 Built with Next.js 16, React 19, Tailwind CSS 4 and Base UI.
 

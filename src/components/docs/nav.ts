@@ -31,7 +31,6 @@ export const NAV: NavGroup[] = [
     title: 'Get started',
     items: [
       { title: 'Introduction', href: '/docs' },
-      { title: 'Installation', href: '/docs/installation' },
       { title: 'Components', href: '/docs/components' },
       { title: 'Templates', href: '/templates' },
     ],

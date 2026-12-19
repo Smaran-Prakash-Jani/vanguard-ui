@@ -1,10 +1,8 @@
-// Builds registry.json from the component files, then runs `shadcn build` into public/r.
+// Builds registry.json (the list of kit files the docs pages show) from the component files.
 // Dependencies are read from each file's imports, and the theme item is generated from
 // vanguard.css, so the registry can't drift from the code the docs render.
 //   node --experimental-strip-types scripts/build-registry.mjs
-//   REGISTRY_URL=http://localhost:3100 node … (to test installs locally)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import postcss from 'postcss';
 import { COMPONENTS } from '../src/content/components.ts';
@@ -174,15 +172,4 @@ const registry = {
   items,
 };
 writeFileSync(path.join(root, 'registry.json'), JSON.stringify(registry, null, 2) + '\n');
-const bin = path.join(root, 'node_modules/.bin/shadcn');
-execFileSync(
-  existsSync(bin) ? bin : 'npx',
-  existsSync(bin)
-    ? ['build', 'registry.json', '-o', 'public/r']
-    : ['--yes', 'shadcn@4.24.1', 'build', 'registry.json', '-o', 'public/r'],
-  {
-    cwd: root,
-    stdio: ['ignore', 'ignore', 'inherit'],
-  },
-);
 console.log(`registry: ${items.length} items for ${BASE}`);

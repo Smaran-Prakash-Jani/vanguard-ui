@@ -37,11 +37,11 @@ export default function Introduction() {
         <h1 className="text-title-1 font-semibold text-balance text-ink">A matte-black, frosted-glass design system</h1>
         <p className="max-w-2xl text-lead text-ink-2">
           Vanguard UI is a set of React components, page blocks and templates for startup landing pages and minimal SaaS products.
-          You install the source into your app, one component at a time, and change whatever you like.
+          Every piece is shown live, with its props and its full source to read.
         </p>
         <div className="flex flex-wrap gap-3 pt-2 text-small">
-          <Link href="/docs/installation" className="rounded-control bg-ink px-4 py-2 font-medium text-canvas hover:bg-white">
-            Install it
+          <Link href="/docs/components" className="rounded-control bg-ink px-4 py-2 font-medium text-canvas hover:bg-white">
+            Browse components
           </Link>
           <Link
             href="/templates"
@@ -139,8 +139,8 @@ export default function Introduction() {
             by tested primitives. Styling is Tailwind CSS v4, with every token in one CSS file.
           </p>
           <p>
-            There is no npm package. Components are served from a registry that the shadcn CLI understands, so the source lands in
-            your project and becomes yours.
+            Every file is shown here to read. The code is all rights reserved, so using it in another project needs written
+            permission.
           </p>
           <p>
             Type is SF Pro on Apple devices, where it is the system font, and Inter everywhere else. SF Pro’s licence doesn’t

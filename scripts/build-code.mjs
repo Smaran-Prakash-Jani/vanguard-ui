@@ -49,7 +49,6 @@ const out = { base: BASE, items: {}, snippets: {} };
 for (const item of registry.items) {
   if (item.type === 'registry:theme') continue;
   const entry = {
-    install: `npx shadcn@latest add ${BASE}/r/${item.name}.json`,
     dependencies: item.dependencies ?? [],
     registryDependencies: (item.registryDependencies ?? []).map(shortName),
     files: item.files.map((f) => ({
@@ -67,44 +66,6 @@ for (const item of registry.items) {
   out.items[item.name] = entry;
 }
 
-// Snippets used on the Installation page.
-const snip = {
-  init: ['bash', 'npx create-next-app@latest my-app --tailwind --app\ncd my-app\nnpx shadcn@latest init'],
-  theme: ['bash', `npx shadcn@latest add ${BASE}/r/vanguard-theme.json`],
-  add: ['bash', `npx shadcn@latest add ${BASE}/r/button.json ${BASE}/r/dialog.json`],
-  font: [
-    'tsx',
-    `// app/layout.tsx
-import { Inter } from 'next/font/google';
-
-// SF Pro is used automatically on Apple devices; Inter everywhere else.
-const inter = Inter({ subsets: ['latin'], variable: '--font-vanguard' });
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" className={inter.variable}>
-      <body>{children}</body>
-    </html>
-  );
-}`,
-  ],
-  backdrop: [
-    'tsx',
-    `import { Backdrop } from '@/components/ui/backdrop';
-import { Card } from '@/components/ui/card';
-
-export default function Page() {
-  return (
-    <main className="relative isolate min-h-dvh p-8">
-      {/* Glass needs light behind it. Put one Backdrop behind each page. */}
-      <Backdrop lighting="split" fixed />
-      <Card>…</Card>
-    </main>
-  );
-}`,
-  ],
-};
-for (const [k, [lang, code]] of Object.entries(snip)) out.snippets[k] = { code, html: html(code, lang) };
 
 mkdirSync(path.join(root, 'src/generated'), { recursive: true });
 writeFileSync(path.join(root, 'src/generated/code.json'), JSON.stringify(out));

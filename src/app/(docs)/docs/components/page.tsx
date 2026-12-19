@@ -24,8 +24,7 @@ export default function ComponentsIndex() {
       <header className="flex flex-col gap-3">
         <h1 className="text-title-1 font-semibold text-ink">Components</h1>
         <p className="max-w-2xl text-lead text-ink-2">
-          {COMPONENTS.length} pieces built on Base UI and Tailwind CSS. Each page has a live example, the install command, the
-          props and the full source.
+          {COMPONENTS.length} pieces built on Base UI and Tailwind CSS. Each page has a live example, the props and the full source.
         </p>
       </header>
       {GROUPS.map((g) => (

@@ -7,13 +7,11 @@ import { CTA } from '@/components/blocks/cta';
 import { FeatureGrid } from '@/components/blocks/feature-grid';
 import { Footer } from '@/components/blocks/footer';
 import { Hero } from '@/components/blocks/hero';
-import { Command } from '@/components/docs/code-block';
 import { Logo } from '@/components/docs/logo';
 import { TEMPLATES } from '@/components/docs/nav';
 import { KitSampler } from '@/components/home/kit-sampler';
 import { LightSwitch, LitPage } from '@/components/home/lighting';
 import { COMPONENTS } from '@/content/components';
-import { REGISTRY_BASE } from '@/content/code';
 
 const GITHUB = 'https://github.com/Smaran-Prakash-Jani/vanguard-ui';
 const SHOTS: Record<string, string> = { '/templates/landing': 'landing', '/templates/auth': 'auth', '/templates/app': 'app' };
@@ -33,7 +31,7 @@ export default function Home() {
           <NavbarLink href={GITHUB}>GitHub</NavbarLink>
         </NavbarLinks>
         <NavbarActions>
-          <Button variant="primary" size="sm" render={<Link href="/docs/installation" />} nativeButton={false}>
+          <Button variant="primary" size="sm" render={<Link href="/docs" />} nativeButton={false}>
             Get started
           </Button>
         </NavbarActions>
@@ -42,7 +40,7 @@ export default function Home() {
       <main>
         <Hero
           title="Frosted glass, lit like a studio."
-          description={`Vanguard UI is a matte-black design system for startup landing pages and minimal SaaS apps: ${COMPONENTS.length} accessible React components, charts and blocks, and three templates. Copy any piece into your app with one command.`}
+          description={`Vanguard UI is a matte-black design system for startup landing pages and minimal SaaS apps: ${COMPONENTS.length} accessible React components, charts and blocks, and three templates.`}
           actions={
             <>
               <Button variant="primary" size="lg" render={<Link href="/docs" />} nativeButton={false}>
@@ -52,11 +50,6 @@ export default function Home() {
                 See the templates
               </Button>
             </>
-          }
-          note={
-            <span className="block w-full max-w-md">
-              <Command command={`npx shadcn@latest add ${REGISTRY_BASE}/r/vanguard-theme.json`} />
-            </span>
           }
           aside={
             <div className="flex flex-col gap-4">
@@ -146,12 +139,12 @@ export default function Home() {
         />
 
         <CTA
-          title="Start with the theme."
-          description="Tokens, glass, grain and focus styles in one command. Then add components as you need them."
+          title="See every piece up close."
+          description={`Live examples, props and the full source for all ${COMPONENTS.length} components, charts and blocks.`}
           actions={
             <>
-              <Button variant="primary" size="lg" render={<Link href="/docs/installation" />} nativeButton={false}>
-                Install Vanguard UI
+              <Button variant="primary" size="lg" render={<Link href="/docs/components" />} nativeButton={false}>
+                Browse components
               </Button>
               <Button variant="ghost" size="lg" render={<a href={GITHUB} />} nativeButton={false}>
                 View on GitHub
@@ -174,7 +167,6 @@ export default function Home() {
             title: 'Docs',
             links: [
               { label: 'Introduction', href: '/docs' },
-              { label: 'Installation', href: '/docs/installation' },
               { label: 'Foundations', href: '/docs/foundations' },
             ],
           },

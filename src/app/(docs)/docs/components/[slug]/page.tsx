@@ -7,7 +7,7 @@ import { COMPONENTS, bySlug } from '@/content/components';
 import { codeFor } from '@/content/code';
 import { DEMOS } from '@/demos';
 import { Stage } from '@/components/docs/stage';
-import { CodeBlock, Command } from '@/components/docs/code-block';
+import { CodeBlock } from '@/components/docs/code-block';
 import type { Lighting } from '@/components/ui/backdrop';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
@@ -64,7 +64,6 @@ async function ComponentDoc({ params }: { params: PageProps<'/docs/components/[s
   const prev = COMPONENTS[i - 1];
   const next = COMPONENTS[i + 1];
   const stage = STAGE[slug] ?? {};
-  const kitDeps = code.registryDependencies.filter((d) => !['vanguard-theme', 'utils', 'surfaces', 'chart-core'].includes(d));
 
   return (
     <article className="mx-auto flex max-w-4xl flex-col gap-14">
@@ -88,48 +87,6 @@ async function ComponentDoc({ params }: { params: PageProps<'/docs/components/[s
       >
         <Demo />
       </Stage>
-
-      <Section id="installation" title="Installation">
-        <Command command={code.install} />
-        <p className="text-small text-ink-2">
-          Copies{' '}
-          {code.files.map((f, n) => (
-            <span key={f.path}>
-              {n > 0 && ', '}
-              <code className="text-ink">{f.path}</code>
-            </span>
-          ))}{' '}
-          into your project
-          {kitDeps.length > 0 && (
-            <>
-              , with{' '}
-              {kitDeps.map((d, n) => (
-                <span key={d}>
-                  {n > 0 && (n === kitDeps.length - 1 ? ' and ' : ', ')}
-                  <Link
-                    href={`/docs/components/${d}`}
-                    className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
-                  >
-                    {bySlug(d)?.name ?? d}
-                  </Link>
-                </span>
-              ))}
-            </>
-          )}
-          .{' '}
-          {code.dependencies.length > 0 && (
-            <>It also installs {code.dependencies.map((d) => d.replace(/@\^.*$/, '')).join(' and ')} from npm.</>
-          )}{' '}
-          New to the kit? Start with{' '}
-          <Link
-            href="/docs/installation"
-            className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
-          >
-            Installation
-          </Link>
-          .
-        </p>
-      </Section>
 
       {code.usage && (
         <Section id="usage" title="Usage" intro="The example above, in full.">
@@ -179,7 +136,7 @@ async function ComponentDoc({ params }: { params: PageProps<'/docs/components/[s
         </Section>
       )}
 
-      <Section id="source" title="Source" intro="This is the file the install command copies. It’s yours to change.">
+      <Section id="source" title="Source" intro="The complete source, to read.">
         {code.files.map((f) => (
           <details key={f.path} className="group">
             <summary className="flex max-w-full cursor-pointer list-none flex-wrap items-center gap-x-2 gap-y-1 rounded-control py-1 text-small text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
